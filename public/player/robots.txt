@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mejv.pro/player/sitemap.xml

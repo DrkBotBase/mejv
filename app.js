@@ -37,7 +37,8 @@ app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: true, limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.set('view engine', 'ejs');
+app.engine('html', require('ejs').renderFile);
+app.set('view engine', 'html');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(session({
@@ -545,6 +546,9 @@ app.post('/contacto', contactLimiter, async (req, res) => {
 // Ping
 app.get('/ping', (req, res) => {
   res.send('Pong');
+});
+app.get('/player', (req, res) => {
+  res.render('player/index');
 });
 
 // Api

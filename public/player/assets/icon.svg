@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MEJV Player">
+  <defs>
+    <linearGradient id="brand" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38cfff"/>
+      <stop offset=".55" stop-color="#8fe36a"/>
+      <stop offset="1" stop-color="#b6f000"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="8" y1="6" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#121d2a"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".3" cy=".15" r=".9">
+      <stop offset="0" stop-color="#38cfff" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#38cfff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#panel)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sheen)"/>
+  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="14.4" fill="none" stroke="url(#brand)" stroke-opacity=".65" stroke-width="1.6"/>
+  <path d="M26 19.6 45.4 32 26 44.4V19.6Z" fill="url(#brand)" stroke="url(#brand)" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEJV Player — Tu música, ilimitada</title>
+<meta name="description" content="MEJV Player es un reproductor gratuito de YouTube Music para Android y TV: letras palabra por palabra, mixes en tu teléfono, temas y cero anuncios. Descarga el APK.">
+<meta name="theme-color" content="#05070c">
+<link rel="canonical" href="https://mejv.pro/player/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MEJV Player">
+<meta property="og:title" content="MEJV Player — Tu música, ilimitada">
+<meta property="og:description" content="Reproductor gratuito de YouTube Music para Android y TV. Letras palabra por palabra, mixes en tu teléfono y temas. Sin anuncios. Descarga el APK.">
+<meta property="og:url" content="https://mejv.pro/player/">
+<meta property="og:image" content="https://mejv.pro/player/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MEJV Player: Tu música. ilimitada. Reproductor gratis para Android y TV.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MEJV Player — Tu música, ilimitada">
+<meta name="twitter:description" content="Reproductor gratuito de YouTube Music para Android y TV. Sin anuncios. Descarga el APK.">
+<meta name="twitter:image" content="https://mejv.pro/player/assets/og.png">
+
+<link rel="icon" href="/player/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/player/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/player/assets/apple-touch-icon.png">
+<link rel="manifest" href="/player/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="MEJV Player">
+<meta name="application-name" content="MEJV Player">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="/player/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MEJV Player",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "MultimediaApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "downloadUrl": "https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk",
+  "codeRepository": "https://github.com/DrkBotBase/mejv_player",
+  "description": "Reproductor gratuito de YouTube Music para Android y TV, con letras palabra por palabra, mixes en el dispositivo y temas.",
+  "url": "https://mejv.pro/player/"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="aura" aria-hidden="true">
+  <span class="aura__a"></span>
+  <span class="aura__b"></span>
+  <span class="aura__c"></span>
+  <span class="grain"></span>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="MEJV Player, inicio">
+      <img src="/player/assets/logo.png" width="38" height="38" alt="" class="brand__img">
+      <span class="brand__name">MEJV<span> Player</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#features">Características</a>
+      <a href="#temas">Temas</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="ghost" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener" aria-label="Código fuente en GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.11-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.21 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92v2.85c0 .27.18.59.69.49A10.13 10.13 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" fill="currentColor"/></svg>
+      </a>
+      <a class="btn btn--sm" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Descargar
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Gratis · Sin anuncios · Código abierto</p>
+      <h1>Tu música.<br><span class="grad">ilimitada.</span></h1>
+      <p class="lead">MEJV Player es un reproductor de YouTube Music para Android y TV: letras que se encienden palabra por palabra, mixes hechos en tu teléfono y temas para dejarlo a tu gusto.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--lg" id="download" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Descargar APK
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#instalar">Cómo instalarlo</a>
+      </div>
+
+      <p class="meta">
+        <span id="version">v1.0.0</span><span class="sep" aria-hidden="true">·</span><span id="size">32,5 MB</span><span class="sep" aria-hidden="true">·</span>Android 8.0+<span class="sep" aria-hidden="true">·</span>Móvil y TV
+      </p>
+
+      <ul class="badges">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Sin cuentas ni rastreo</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Funciona sin conexión</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> GPL-3.0</li>
+      </ul>
+    </div>
+
+    <div class="hero__art">
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__bar"><span id="clock">21:41</span><span class="phone__icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5C8.4 5.5 15.6 5.5 20 9.5M7 13c2.8-2.5 7.2-2.5 10 0M10 16.4c1.1-.9 2.9-.9 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4.5" y="9" width="11" height="6" rx="1.2" fill="currentColor"/><path d="M21 10.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+
+          <div class="cover" aria-hidden="true">
+            <span class="cover__glow"></span>
+            <img src="/player/assets/logo.png" width="110" height="110" alt="">
+            <span class="cover__tag">MEJV Player</span>
+          </div>
+
+          <div class="track">
+            <div class="track__text">
+              <p class="track__title">Canciones que se sienten</p>
+              <p class="track__artist">Tu artista favorito</p>
+            </div>
+            <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4S3.6 15.2 3.6 9.3A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.4 3.3c0 5.9-8.4 11.1-8.4 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          </div>
+
+          <div class="lyrics" aria-hidden="true">
+            <p class="lyrics__line">y la noche</p>
+            <p class="lyrics__line lyrics__line--on">se <em>enciende</em> contigo</p>
+            <p class="lyrics__line">como esta canción</p>
+          </div>
+
+          <div class="progress" aria-hidden="true"><span></span></div>
+          <div class="times" aria-hidden="true"><span>1:24</span><span>3:48</span></div>
+
+          <div class="controls" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 5v14L6 12l10-7Z" fill="currentColor"/></svg>
+            <span class="controls__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l10-7L8 5Z" fill="currentColor"/></svg>
+          </div>
+
+          <div class="eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip chip--1">Letras sincronizadas</div>
+      <div class="chip chip--2">Sin anuncios</div>
+      <div class="chip chip--3">Android Auto</div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <header class="shead">
+      <p class="eyebrow">Todo lo que hace</p>
+      <h2>Diseñado para escuchar <span class="grad">de verdad</span></h2>
+      <p class="sub">Lo que buscas de un reproductor, sin lo que sobra.</p>
+    </header>
+
+    <div class="grid">
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h7M4 14h10M4 18h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 8.5v7.2a2.6 2.6 0 1 1-1.6-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Letras palabra por palabra</h3>
+        <p>Se encienden al ritmo de la canción. Traducción al vuelo, sincronización manual y opción de compartir la letra con la comunidad.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V9m4 11V6m4 12V8m4 10V5m4 12v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Mixes en tu teléfono</h3>
+        <p>Mezclas y recomendaciones calculadas en el dispositivo. Tu historial no sale de tu móvil.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Sing</h3>
+        <p>Canta encima de la canción, quita la voz y guarda tu versión para escucharla cuando quieras.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Modo DJ</h3>
+        <p>Transiciones, efectos y control de dos pistas para pinchar desde el móvil como en una sesión.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m5 14v-7m5 7V7m5 12v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m4 8 5-3 5 4 5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg></span>
+        <h3>Replay</h3>
+        <p>Tus horas, artistas, canciones y hábitos en historias visuales. Un resumen de tu año musical, en tu mano.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5v-7A2.5 2.5 0 0 1 6.5 6h7L18 3.5v17L13.5 18h-7A2.5 2.5 0 0 1 4 15.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20.5 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>TV, coche y mando</h3>
+        <p>App para Android TV y Google TV, Android Auto para el coche y control desde el navegador de tu móvil.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.9 0-1.4-1.2-1.7-1.2-2.9 0-1 .8-1.8 1.9-1.8h1.7A4.2 4.2 0 0 0 20.5 9c0-3.1-3.8-5.5-8.5-5.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="9" r="1.2" fill="currentColor"/></svg></span>
+        <h3>Temas: Looks</h3>
+        <p>Docenas de estilos, fondos y colores. Crea el tuyo y compártelo con un código; la galería se amplía con la comunidad.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8.1 7 9.5 4-1.4 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Sin anuncios ni rastreo</h3>
+        <p>Sin publicidad, sin cuentas obligatorias y sin telemetría. Código abierto bajo GPL-3.0, auditable por cualquiera.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.9-4M20 12a8 8 0 0 1-14.9 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 4v4.5H14M5.5 20v-4.5H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Se actualiza sola</h3>
+        <p>Comprueba las novedades desde GitHub y te avisa cuando hay versión nueva. Sin tiendas de por medio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="looks" id="temas">
+  <div class="wrap looks__in">
+    <div class="looks__copy">
+      <p class="eyebrow">Looks</p>
+      <h2>Tu reproductor,<br><span class="grad">tu estilo</span></h2>
+      <p class="sub">Cambia colores, tipografía, fondos y formas. Cada combinación es un <em>Look</em>: guárdalo, cámbialo cuando quieras y compártelo con un solo código.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Claro, oscuro o automático por hora</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Fondos animados e ilustraciones</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Looks de temporada, como Navidad</li>
+      </ul>
+      <a class="btn btn--ghost" href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener">Ver la galería de Looks</a>
+    </div>
+
+    <div class="swatches" aria-label="Ejemplos de Looks">
+      <figure class="sw sw--aurora"><figcaption>Aurora Glass</figcaption></figure>
+      <figure class="sw sw--graphite"><figcaption>Graphite</figcaption></figure>
+      <figure class="sw sw--sunset"><figcaption>Sunset Drive</figcaption></figure>
+      <figure class="sw sw--forest"><figcaption>Forest Walk</figcaption></figure>
+      <figure class="sw sw--nothing"><figcaption>Nothing</figcaption></figure>
+      <figure class="sw sw--evergreen"><figcaption>Evergreen</figcaption></figure>
+      <figure class="sw sw--redline"><figcaption>Redline</figcaption></figure>
+      <figure class="sw sw--glasshouse"><figcaption>Glasshouse</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="instalar">
+  <div class="wrap">
+    <header class="shead">
+      <p class="eyebrow">Instalación</p>
+      <h2>Listo en <span class="grad">menos de un minuto</span></h2>
+      <p class="sub">Android 8.0 o superior. También en Android TV y Google TV.</p>
+    </header>
+
+    <div class="install__grid">
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__n">1</span>
+          <div>
+            <h3>Descarga el APK</h3>
+            <p>Pulsa el botón y espera a que termine la descarga. Son unos <span id="size2">32,5 MB</span>.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">2</span>
+          <div>
+            <h3>Ábrelo y permite instalar</h3>
+            <p>Si es la primera vez, Android te pedirá permitir instalaciones desde tu navegador o gestor de archivos. Acepta y continúa.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">3</span>
+          <div>
+            <h3>Abre MEJV Player</h3>
+            <p>Sin cuenta puedes escuchar y explorar. Si inicias sesión con YouTube Music, tendrás tu biblioteca, listas y recomendaciones.</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="panel">
+        <div class="panel__top">
+          <img src="/player/assets/logo.png" width="56" height="56" alt="" loading="lazy">
+          <div>
+            <p class="panel__name">MEJV Player</p>
+            <p class="panel__meta"><span id="version2">v1.0.0</span> · <span id="size3">32,5 MB</span></p>
+          </div>
+        </div>
+
+        <a class="btn btn--block" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Descargar MEJVPlayer.apk
+        </a>
+
+        <div class="sha">
+          <div class="sha__head">
+            <span>SHA-256</span>
+            <button class="copy" id="copy" type="button" aria-label="Copiar el SHA-256">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <code id="sha">683233685355db08e4d5223a9a4ddb61b655f0b770112f4a60b3903b250342b8</code>
+        </div>
+
+        <div class="notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5v5M12 16.8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.3 4.1 3.3 16.2A2 2 0 0 0 5 19.2h14a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <p><strong>¿Play Protect dice que no es segura?</strong> Es el aviso normal de una app fuera de Play Store. Toca <em>Más detalles</em> → <em>Instalar de todos modos</em>.</p>
+        </div>
+
+        <div class="tv">
+          <h4>En Android TV / Google TV</h4>
+          <p>En el móvil abre <strong>Ajustes → Altavoces, TVs y navegador</strong> y escribe la dirección que muestra en el navegador o Downloader de la TV.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq__in">
+    <header class="shead shead--left">
+      <p class="eyebrow">Preguntas</p>
+      <h2>Lo que suele <span class="grad">preguntarse</span></h2>
+      <p class="faq__more">¿No encuentras tu duda? <a href="https://github.com/DrkBotBase/mejv_player/issues" target="_blank" rel="noopener">Abre una incidencia en GitHub</a> y te contestamos.</p>
+    </header>
+
+    <div class="faq__list">
+      <details>
+        <summary>¿Es gratis? ¿Tiene anuncios?</summary>
+        <p>Sí, es gratis y no tiene anuncios. Es software libre bajo GPL-3.0: puedes usarlo, estudiarlo, modificarlo y compartirlo. No hay cuentas obligatorias ni telemetría.</p>
+      </details>
+      <details>
+        <summary>¿Es la app oficial de YouTube Music?</summary>
+        <p>No. Es un cliente alternativo e independiente, no afiliado a Google, YouTube ni YouTube Music. Todas las marcas pertenecen a sus dueños.</p>
+      </details>
+      <details>
+        <summary>¿Por qué Play Protect avisa al instalar?</summary>
+        <p>Porque el APK se instala fuera de Play Store y el paquete es nuevo: Google todavía no tiene historial de descargas. No es un virus. Pulsa <em>Más detalles</em> → <em>Instalar de todos modos</em>. El SHA-256 de cada versión está publicado aquí y en la release.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se actualiza?</summary>
+        <p>Desde la propia app: comprueba GitHub y te avisa cuando hay una versión nueva. También puedes descargar el APK más reciente en la página de releases.</p>
+      </details>
+      <details>
+        <summary>¿Funciona en TV y en el coche?</summary>
+        <p>Sí. La misma app sirve para Android TV y Google TV, y es compatible con Android Auto. En el coche puedes controlarla desde la pantalla; en la TV, desde el mando o desde el navegador del móvil.</p>
+      </details>
+      <details>
+        <summary>¿Qué necesito para escuchar mi biblioteca?</summary>
+        <p>Con una cuenta de YouTube Music tendrás tu biblioteca, listas y recomendaciones. Sin cuenta también puedes buscar y reproducir.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final__in">
+    <img src="/player/assets/logo.png" width="88" height="88" alt="" loading="lazy" class="final__logo">
+    <h2>Ponle banda sonora a <span class="grad">todo</span></h2>
+    <p>Descarga MEJV Player y escucha como quieras: sin anuncios, ilimitada y con tu estilo.</p>
+    <div class="final__actions">
+      <a class="btn btn--lg" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Descargar APK
+      </a>
+      <button class="btn btn--ghost btn--lg" id="share" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 10.7 7.2-3.8M8.4 13.3l7.2 3.8" stroke="currentColor" stroke-width="1.8"/></svg>
+        Compartir
+      </button>
+    </div>
+    <p class="final__meta" id="final-meta">v1.0.0 · 32,5 MB · Android 8.0+</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="brand" href="#top" aria-label="MEJV Player, inicio">
+        <img src="/player/assets/logo.png" width="32" height="32" alt="" loading="lazy">
+        <span class="brand__name">MEJV<span> Player</span></span>
+      </a>
+      <p>Tu música, ilimitada.</p>
+    </div>
+    <nav class="foot__links" aria-label="Enlaces">
+      <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/DrkBotBase/mejv_player/releases" target="_blank" rel="noopener">Versiones</a>
+      <a href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener">Temas</a>
+      <a href="https://github.com/DrkBotBase/mejv_player/blob/main/LICENSE" target="_blank" rel="noopener">Licencia</a>
+    </nav>
+  </div>
+  <div class="wrap foot__legal">
+    <p>MEJV Player es un proyecto independiente y no está afiliado a Google, YouTube, YouTube Music. Las marcas pertenecen a sus dueños.</p>
+    <p>© <span id="year">2026</span> MEJV Player · GPL-3.0-or-later</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/player/app.js" defer></script>
+</body>
+</html>
