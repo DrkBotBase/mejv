@@ -33,14 +33,15 @@ function saveCookies(response) {
 }
 
 async function request(url, options = {}) {
+  const { keepCookies = true, ...axiosOptions } = options;
   let lastError;
   for (let attempt = 0; attempt < CONFIG.retries; attempt++) {
     try {
       const response = await axios({
-        url, timeout: CONFIG.timeout, ...options,
+        url, timeout: CONFIG.timeout, ...axiosOptions,
         validateStatus: status => status >= 200 && status < 500
       });
-      saveCookies(response);
+      if (keepCookies) saveCookies(response);
       if (response.status >= 400) throw new Error(`HTTP ${response.status}`);
       return response;
     } catch (error) {
@@ -145,89 +146,75 @@ async function getSpotifyDownload(url) {
   return audioUrl;
 }
 
-/** "8:41" or "1:02:03" to milliseconds. */
-function durationMs(value) {
-  if (!value) return 0;
-  const parts = String(value).split(":").map(Number);
-  if (!parts.length || parts.some(part => !Number.isFinite(part))) return 0;
-  return parts.reduce((total, part) => total * 60 + part, 0) * 1000;
+/** The largest picture in an embed's cover art. */
+function coverOf(coverArt) {
+  const sources = Array.isArray(coverArt?.sources) ? coverArt.sources : [];
+  return sources.slice().sort((a, b) => (b.width || 0) - (a.width || 0))[0]?.url || null;
 }
 
 /**
  * Read-only playlist/album metadata for the player: name, cover and songs.
- * It never returns an audio link, only what the player needs to match the songs.
+ * It reads Spotify's public embed page and never returns an audio link.
  */
 async function getSpotifyPlaylist(url) {
   if (!url || !/spotify/i.test(String(url))) throw new Error("Ese enlace no es de Spotify.");
 
   const cleanUrl = await resolveSpotifyUrl(url);
+  const found = cleanUrl.match(/\/(playlist|album)\/([A-Za-z0-9]+)/);
+  if (!found) throw new Error("Ese enlace no es de una playlist o un álbum de Spotify.");
 
-  const downloadHeaders = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    Accept: "application/json, text/javascript, */*; q=0.01",
-    "Accept-Language": "en-US,en;q=0.9",
-    "X-Requested-With": "XMLHttpRequest",
-    Referer: `${CONFIG.downloadURL}/`,
-    Origin: CONFIG.downloadURL
-  };
+  const [, kind, id] = found;
 
-  const response = await request(`${CONFIG.downloadURL}/action`, {
-    method: "POST",
-    headers: { ...downloadHeaders, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-    data: new URLSearchParams({ url: cleanUrl, "g-recaptcha-response": "dummy_token" }).toString()
+  // Spotify's own public embed, with no cookies shared with the download route.
+  const response = await request(`https://open.spotify.com/embed/${kind}/${id}`, {
+    keepCookies: false,
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "Accept-Language": "es-ES,es;q=0.9,en;q=0.8"
+    }
   });
 
-  let data = response.data;
-  if (typeof data === "string") {
-    try { data = JSON.parse(data); } catch { throw new Error("La respuesta no es un JSON válido."); }
+  const html = String(response.data || "");
+  const raw = html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  if (!raw) throw new Error("Spotify no devolvió los datos de esa playlist.");
+
+  let entity;
+  try {
+    entity = JSON.parse(raw)?.props?.pageProps?.state?.data?.entity;
+  } catch {
+    throw new Error("No se pudo leer la respuesta de Spotify.");
   }
-  if (!data || data.error) throw new Error(data?.message || "No se pudo procesar el enlace de Spotify.");
 
-  const $ = cheerio.load(data.data || data);
-  const forms = $('form[name="submitspurl"]');
-  if (!forms.length) throw new Error("No se encontraron canciones para ese enlace.");
-
-  const headerCover = $(".spotidown-downloader-left img").attr("src") || null;
-  const tracks = [];
-
-  forms.each((index, form) => {
-    const element = $(form);
-    const dataVal = element.find('input[name="data"]').val() || "";
-    let meta = {};
-    if (dataVal) { try { meta = JSON.parse(Buffer.from(dataVal, "base64").toString("utf8")); } catch {} }
-
-    const container = element.closest(".grid-container");
-    const position = parseInt(container.find(".grid-text span").first().text(), 10) || index + 1;
-    const id = meta.tid || null;
-
-    tracks.push({
-      position,
-      title: meta.name || meta.title || container.find("h1").first().text().trim() || "Spotify Track",
-      artist: meta.artist || meta.singer || container.find("p span").first().text().trim() || null,
-      album: meta.album || null,
-      durationMs: durationMs(meta.duration),
-      thumbnail: meta.cover || container.find("img").first().attr("src") || headerCover,
-      url: id ? `https://open.spotify.com/track/${id}` : null,
-      id
+  const list = Array.isArray(entity?.trackList) ? entity.trackList : [];
+  const cover = coverOf(entity?.coverArt);
+  const tracks = list
+    .filter(track => !track.entityType || track.entityType === "track")
+    .map((track, index) => {
+      const trackId = String(track.uri || "").split(":").pop() || null;
+      return {
+        position: index + 1,
+        title: track.title || null,
+        artist: track.subtitle || null,
+        album: null,
+        durationMs: Number(track.duration) || 0,
+        thumbnail: cover,
+        url: trackId ? `https://open.spotify.com/track/${trackId}` : null,
+        id: trackId
+      };
     });
-  });
 
-  const title =
-    $(".spotidown-downloader-middle h3 .hover-underline").first().attr("title") ||
-    $(".spotidown-downloader-middle h3").first().text().trim() ||
-    $(".spotidown-downloader-left img").attr("alt") ||
-    null;
-
-  const thumbnail = headerCover || tracks[0]?.thumbnail || null;
-  const id = cleanUrl.match(/\/(playlist|album)\/([A-Za-z0-9]+)/)?.[2] || null;
+  if (!tracks.length) throw new Error("Esa playlist no tiene canciones.");
 
   return {
-    type: /\/album\//i.test(cleanUrl) ? "album" : "playlist",
+    type: kind === "album" ? "album" : "playlist",
     id,
-    title,
-    thumbnail,
+    title: entity.title || entity.name || null,
+    owner: entity.subtitle || null,
+    thumbnail: cover,
     url: cleanUrl,
     trackCount: tracks.length,
+    // Spotify's embed carries at most 100 songs, with no total to compare against.
+    mayBeTruncated: tracks.length >= 100,
     tracks
   };
 }
