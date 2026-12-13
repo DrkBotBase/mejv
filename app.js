@@ -24,11 +24,20 @@ const {
 const app = express();
 
 app.set('trust proxy', 1);
+
+// The player may run from localhost during development (any port); the site keeps its own origins.
+const allowedOrigins = [
+  'https://portfolio.mejv.pro',
+  'https://dl.mejv.pro'
+];
+const isLocalhost = origin => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(String(origin || ''));
+
 app.use(cors({
-  origin: [
-    'https://portfolio.mejv.pro',
-    'https://dl.mejv.pro'
-  ],
+  origin(origin, callback) {
+    if (!origin) return callback(null, false);
+    if (allowedOrigins.includes(origin) || isLocalhost(origin)) return callback(null, true);
+    return callback(null, false);
+  },
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'x-client-secret']
 }));

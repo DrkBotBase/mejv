@@ -4,11 +4,11 @@ const axios = require('axios');
 const router = express.Router();
 
 const { fetchNeoxr, fetchStellarwa } = require('../services/api-clients');
-const { getSpotifyDownload } = require('../services/spotify');
+const { getSpotifyDownload, getSpotifyPlaylist } = require('../services/spotify');
 const { scrapeTikTok } = require('../services/tiktok');
 const { scrapePinterest } = require('../services/pinterest');
 const { getSocialMedia } = require('../services/snapsave');
-const { trackLimiter } = require('../utils/limiters');
+const { trackLimiter, playerLimiter } = require('../utils/limiters');
 
 const usageSchema = new mongoose.Schema({
   userId: { 
@@ -236,6 +236,20 @@ router.get('/resolve', async (req, res) => {
     return res.status(500).json({ status: false, error: error.message });
   }
 });
+// ─── Player: read a Spotify playlist (metadata only, never audio) ───
+router.get('/player/spotify/playlist', playerLimiter, async (req, res) => {
+  const url = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+  if (!url) return res.status(400).json({ status: false, error: 'Falta el parámetro url' });
+
+  try {
+    const playlist = await getSpotifyPlaylist(url);
+    return res.json({ status: true, data: playlist });
+  } catch (error) {
+    console.error('[Spotify metadata]', error.message);
+    return res.status(502).json({ status: false, error: error.message });
+  }
+});
+
 router.post('/track-usage', trackLimiter, async (req, res) => {
   try {
     const { userId, platform } = req.body;

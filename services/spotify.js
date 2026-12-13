@@ -145,4 +145,91 @@ async function getSpotifyDownload(url) {
   return audioUrl;
 }
 
-module.exports = { getSpotifyDownload };
+/** "8:41" or "1:02:03" to milliseconds. */
+function durationMs(value) {
+  if (!value) return 0;
+  const parts = String(value).split(":").map(Number);
+  if (!parts.length || parts.some(part => !Number.isFinite(part))) return 0;
+  return parts.reduce((total, part) => total * 60 + part, 0) * 1000;
+}
+
+/**
+ * Read-only playlist/album metadata for the player: name, cover and songs.
+ * It never returns an audio link, only what the player needs to match the songs.
+ */
+async function getSpotifyPlaylist(url) {
+  if (!url || !/spotify/i.test(String(url))) throw new Error("Ese enlace no es de Spotify.");
+
+  const cleanUrl = await resolveSpotifyUrl(url);
+
+  const downloadHeaders = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    Accept: "application/json, text/javascript, */*; q=0.01",
+    "Accept-Language": "en-US,en;q=0.9",
+    "X-Requested-With": "XMLHttpRequest",
+    Referer: `${CONFIG.downloadURL}/`,
+    Origin: CONFIG.downloadURL
+  };
+
+  const response = await request(`${CONFIG.downloadURL}/action`, {
+    method: "POST",
+    headers: { ...downloadHeaders, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+    data: new URLSearchParams({ url: cleanUrl, "g-recaptcha-response": "dummy_token" }).toString()
+  });
+
+  let data = response.data;
+  if (typeof data === "string") {
+    try { data = JSON.parse(data); } catch { throw new Error("La respuesta no es un JSON válido."); }
+  }
+  if (!data || data.error) throw new Error(data?.message || "No se pudo procesar el enlace de Spotify.");
+
+  const $ = cheerio.load(data.data || data);
+  const forms = $('form[name="submitspurl"]');
+  if (!forms.length) throw new Error("No se encontraron canciones para ese enlace.");
+
+  const headerCover = $(".spotidown-downloader-left img").attr("src") || null;
+  const tracks = [];
+
+  forms.each((index, form) => {
+    const element = $(form);
+    const dataVal = element.find('input[name="data"]').val() || "";
+    let meta = {};
+    if (dataVal) { try { meta = JSON.parse(Buffer.from(dataVal, "base64").toString("utf8")); } catch {} }
+
+    const container = element.closest(".grid-container");
+    const position = parseInt(container.find(".grid-text span").first().text(), 10) || index + 1;
+    const id = meta.tid || null;
+
+    tracks.push({
+      position,
+      title: meta.name || meta.title || container.find("h1").first().text().trim() || "Spotify Track",
+      artist: meta.artist || meta.singer || container.find("p span").first().text().trim() || null,
+      album: meta.album || null,
+      durationMs: durationMs(meta.duration),
+      thumbnail: meta.cover || container.find("img").first().attr("src") || headerCover,
+      url: id ? `https://open.spotify.com/track/${id}` : null,
+      id
+    });
+  });
+
+  const title =
+    $(".spotidown-downloader-middle h3 .hover-underline").first().attr("title") ||
+    $(".spotidown-downloader-middle h3").first().text().trim() ||
+    $(".spotidown-downloader-left img").attr("alt") ||
+    null;
+
+  const thumbnail = headerCover || tracks[0]?.thumbnail || null;
+  const id = cleanUrl.match(/\/(playlist|album)\/([A-Za-z0-9]+)/)?.[2] || null;
+
+  return {
+    type: /\/album\//i.test(cleanUrl) ? "album" : "playlist",
+    id,
+    title,
+    thumbnail,
+    url: cleanUrl,
+    trackCount: tracks.length,
+    tracks
+  };
+}
+
+module.exports = { getSpotifyDownload, getSpotifyPlaylist };
