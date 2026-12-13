@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campañas · MEJV</title><script src="https://cdn.tailwindcss.com"></script></head>
+<html lang="es" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campañas · MEJV</title><script src="/assets/js/tailwind.js"></script></head>
 <body class="min-h-screen bg-slate-950 text-white"><div class="mx-auto max-w-7xl p-5 sm:p-10">
   <header class="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-xs uppercase tracking-[.25em] text-lime-300">MEJV / TRACKING</p><h1 class="mt-2 text-4xl font-bold">Campañas WhatsApp</h1><p class="mt-2 text-slate-400">Crea un enlace, compártelo y mide sus conversaciones.</p></div><form method="post" action="/admin/logout"><button class="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:border-slate-500">Cerrar sesión</button></form></header>
   <% if (error) { %><div class="mb-6 rounded-xl border border-red-900 bg-red-950/50 px-4 py-3 text-red-200"><%= error %></div><% } %><% if (success) { %><div class="mb-6 rounded-xl border border-lime-900 bg-lime-950/50 px-4 py-3 text-lime-200"><%= success %></div><% } %>

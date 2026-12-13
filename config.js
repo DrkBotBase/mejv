@@ -7,7 +7,7 @@ module.exports = {
     dominio: process.env.DOMINIO || 'https://mejv.pro',
     version: process.env.VERSION || '1.0.0'
   },
-  PORT: process.env.PORT || 3000,
+  PORT: process.env.PORT || 3001,
   resendApiKey: process.env.RESEND_API_KEY,
   gmail: process.env.GMAIL,
   mongodbUri: process.env.MONGODB_URI,

@@ -3,6 +3,7 @@
     darkMode: localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : true, 
     mobileMenuOpen: false, 
     modalOpen: false, 
+    showSuccessModal: false,
     activeService: null 
 }" x-init="
     $watch('darkMode', val => localStorage.setItem('theme', val ? 'dark' : 'light'))
@@ -14,10 +15,10 @@
     <title><%= info.name_page %></title>
     
     <meta name="title" content="<%= info.name_page %>">
-    <meta name="description" content="<% info.desc %>">
+    <meta name="description" content="<%= info.desc %>">
 
     <meta name="keywords" content="PWA, aplicaciones web progresivas, desarrollo web, software a medida, sistemas empresariales, e-commerce, restaurantes, páginas web, desarrollo Node.js, Express, MongoDB, Colombia">
-    <meta name="author" content="<% info.author %>">
+    <meta name="author" content="<%= info.author %>">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 
     <meta name="language" content="Spanish">
@@ -64,11 +65,11 @@
     <link rel="manifest" href="/manifest.json">
     -->
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/assets/js/tailwind.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.91.0"></script>
 
     <script type="application/ld+json">
     {
@@ -115,6 +116,7 @@
     </script>
 
     <style>
+        [x-cloak] { display: none !important; }
         html {
             scroll-behavior: smooth;
         }
@@ -170,12 +172,8 @@
                     class="p-2.5 rounded-xl bg-slate-200 dark:bg-mejv-card-dark text-mejv-dark dark:text-mejv-lime border border-slate-300 dark:border-slate-700/60 hover:scale-105 transition-all"
                     aria-label="Cambiar Tema"
                 >
-                    <template x-if="darkMode">
-                        <i data-lucide="sun" class="w-5 h-5"></i>
-                    </template>
-                    <template x-if="!darkMode">
-                        <i data-lucide="moon" class="w-5 h-5"></i>
-                    </template>
+                    <i data-lucide="sun" x-show="darkMode" class="w-5 h-5"></i>
+                    <i data-lucide="moon" x-show="!darkMode" x-cloak class="w-5 h-5"></i>
                 </button>
 
                 <a 
@@ -190,13 +188,15 @@
                     type="button" 
                     class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-mejv-card-dark text-slate-700 dark:text-slate-200"
                 >
-                    <i :data-lucide="mobileMenuOpen ? 'x' : 'menu'" class="w-6 h-6"></i>
+                    <i data-lucide="menu" x-show="!mobileMenuOpen" class="w-6 h-6"></i>
+                    <i data-lucide="x" x-show="mobileMenuOpen" x-cloak class="w-6 h-6"></i>
                 </button>
             </div>
         </div>
 
         <div 
             x-show="mobileMenuOpen" 
+            x-cloak
             x-transition 
             @click.outside="mobileMenuOpen = false" 
             class="md:hidden bg-mejv-white dark:bg-mejv-dark border-b border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4"
@@ -490,7 +490,7 @@
                     "
                     x-data="{ 
                         nombre: '', contacto: '', servicio: '', mensaje: '',
-                        submitting: false, showSuccessModal: false,
+                        submitting: false,
                         get isContactoValid() { 
                             if (this.contacto === '') return true;
                             const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -672,7 +672,9 @@
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons({ icons: lucide.icons });
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             const observer = new IntersectionObserver((entries) => {
