@@ -561,6 +561,7 @@ app.get('/player', (req, res) => {
 
 // Api
 const apiRoutes = require('./routes/api');
+app.use('/api/license', require('./routes/license'));
 app.use('/api', apiRoutes);
 
 // 404
