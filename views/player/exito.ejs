@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Gracias por tu compra! — MEJV Player</title>
+  <meta name="description" content="Gracias por comprar MEJV Player. Tu licencia funciona en hasta 3 dispositivos con la misma clave." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#05070C" />
+  <link rel="icon" href="https://mejv.pro/player/assets/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="https://mejv.pro/player/assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070C;
+      --text: #EEF4FA;
+      --muted: #9AA8BA;
+      --lime: #B6F000;
+      --lime-soft: #D7FF7A;
+      --cyan: #22D3EE;
+      --ink: #06110C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --grad: linear-gradient(96deg, #38CFFF 0%, #8FE36A 55%, #B6F000 100%);
+      --font-display: 'Righteous', system-ui, sans-serif;
+      --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(34, 211, 238, 0.16), transparent 62%),
+        radial-gradient(820px 520px at 88% 8%, rgba(182, 240, 0, 0.13), transparent 62%),
+        radial-gradient(700px 500px at 50% 115%, rgba(47, 123, 255, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { width: min(480px, 100%); display: grid; justify-items: center; gap: 22px; }
+
+    .back {
+      justify-self: start;
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 0.86rem; font-weight: 500;
+      text-decoration: none; padding: 8px 4px;
+      transition: color 0.2s ease;
+    }
+    .back:hover { color: var(--text); }
+    .back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .thanks-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 42px 30px 34px;
+      text-align: center;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        0 40px 100px -30px rgba(0, 0, 0, 0.85),
+        0 0 70px -24px rgba(56, 207, 255, 0.3);
+    }
+    .thanks-card::before {
+      content: "";
+      position: absolute;
+      top: -140px; left: 50%;
+      width: 300px; height: 300px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(182, 240, 0, 0.22), transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .check-wrap { position: relative; width: 92px; height: 92px; margin: 0 auto 24px; }
+    .check-badge {
+      position: relative;
+      z-index: 1;
+      width: 92px; height: 92px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--grad);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 50px -14px rgba(143, 227, 106, 0.65);
+      animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .check-badge svg {
+      width: 40px; height: 40px;
+      stroke: var(--ink); fill: none;
+      stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .check-ring {
+      position: absolute; inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(182, 240, 0, 0.35);
+      animation: ring 3s ease-out infinite;
+    }
+
+    .logo {
+      width: 64px; height: 64px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 10px 24px rgba(56, 207, 255, 0.3));
+    }
+
+    .eyebrow {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 0 0 10px;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--lime-soft);
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: ""; width: 16px; height: 1px;
+      background: rgba(215, 255, 122, 0.5);
+    }
+
+    h1 {
+      position: relative;
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 7.4vw, 2.3rem);
+      line-height: 1.12;
+    }
+    .sub {
+      position: relative;
+      margin: 12px auto 0;
+      max-width: 38ch;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .sub strong { color: var(--text); font-weight: 500; }
+
+    .ticks {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      margin: 26px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      list-style: none;
+    }
+    .ticks li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: #C9D6E2; line-height: 1.5; }
+    .ticks svg { flex: none; width: 16px; height: 16px; margin-top: 3px; stroke: var(--lime-soft); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .actions { position: relative; display: grid; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 600; font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary {
+      background: var(--grad); color: var(--ink);
+      box-shadow: 0 14px 34px -14px rgba(143, 227, 106, 0.65);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: saturate(1.1) brightness(1.03); }
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 2px solid var(--lime-soft); outline-offset: 3px; }
+
+    .support {
+      position: relative;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+    .support a { color: var(--lime-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    .foot { margin: 0; color: var(--muted); font-size: 0.72rem; text-align: center; }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ring {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="thanks-card" aria-labelledby="thanks-title">
+      <div class="check-wrap" aria-hidden="true">
+        <span class="check-ring"></span>
+        <span class="check-badge">
+          <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+        </span>
+      </div>
+
+      <img class="logo" src="https://mejv.pro/player/assets/logo.png" width="64" height="64" alt="" />
+
+      <p class="eyebrow">Compra completada</p>
+      <h1 id="thanks-title">¡Gracias por tu compra!</h1>
+      <p class="sub">
+        Gracias por apoyar <strong>MEJV Player</strong>. Tu clave llega al email de la compra:
+        actívala en <strong>Ajustes → MEJV Pro → Activar clave</strong>.
+      </p>
+
+      <ul class="ticks">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          Guarda tu clave de activación: funciona en hasta 3 dispositivos.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          Descarga la app si aún no la tienes y activa tu clave en MEJV Pro.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          En Android TV también puedes usar Downloader con el código 1180023.
+        </li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+          Descargar MEJV Player
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/player">Volver al inicio</a>
+      </div>
+
+      <p class="support">¿Algún problema con tu compra? <a href="https://github.com/DrkBotBase/mejv_player/issues" target="_blank" rel="noopener noreferrer">Escríbenos en GitHub</a>.</p>
+    </section>
+
+    <p class="foot">MEJV Player v1.0.2 · Código abierto bajo GPL-3.0</p>
+  </main>
+</body>
+</html>

@@ -558,6 +558,12 @@ app.get('/ping', (req, res) => {
 app.get('/player', (req, res) => {
   res.render('player/index');
 });
+app.get('/shop', (req, res) => {
+  res.render('player/shop');
+});
+app.get('/exito', (req, res) => {
+  res.render('player/exito');
+});
 
 // Api
 const apiRoutes = require('./routes/api');
