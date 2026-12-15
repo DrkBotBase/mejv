@@ -1,419 +1,1536 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEJV Player — Tu música, ilimitada</title>
-<meta name="description" content="MEJV Player es un reproductor gratuito de YouTube Music para Android y TV: letras palabra por palabra, mixes en tu teléfono, temas y cero anuncios. Descarga el APK.">
-<meta name="theme-color" content="#05070c">
-<link rel="canonical" href="https://mejv.pro/player/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MEJV Player — Reproductor de audio y video para Android y Android TV</title>
+  <meta name="description" content="MEJV Player: reproductor de audio y video para Android y Android TV. Pago único de 5 USD para 3 dispositivos. Sin anuncios, descargas offline, letras, modo DJ y temas. Descarga el APK o usa el código 1180023 en Downloader." />
+  <meta name="theme-color" content="#05070C" />
+  <link rel="canonical" href="https://mejv.pro/player/">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MEJV Player">
+  <meta property="og:title" content="MEJV Player — Tu música, ilimitada">
+  <meta property="og:description" content="Reproductor de audio y video para Android y TV. Letras palabra por palabra, mixes en tu teléfono y temas. Sin anuncios. Descarga el APK.">
+  <meta property="og:url" content="https://mejv.pro/player/">
+  <meta property="og:image" content="https://mejv.pro/player/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MEJV Player: Tu música. ilimitada. Reproductor para Android y Android TV.">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MEJV Player — Tu música, ilimitada">
+  <meta name="twitter:description" content="Reproductor de audio y video para Android y TV. Sin anuncios. Descarga el APK.">
+  <meta name="twitter:image" content="https://mejv.pro/player/assets/og.png">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MEJV Player">
-<meta property="og:title" content="MEJV Player — Tu música, ilimitada">
-<meta property="og:description" content="Reproductor gratuito de YouTube Music para Android y TV. Letras palabra por palabra, mixes en tu teléfono y temas. Sin anuncios. Descarga el APK.">
-<meta property="og:url" content="https://mejv.pro/player/">
-<meta property="og:image" content="https://mejv.pro/player/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MEJV Player: Tu música. ilimitada. Reproductor gratis para Android y TV.">
-<meta property="og:image:type" content="image/png">
-<meta property="og:locale" content="es_ES">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MEJV Player — Tu música, ilimitada">
-<meta name="twitter:description" content="Reproductor gratuito de YouTube Music para Android y TV. Sin anuncios. Descarga el APK.">
-<meta name="twitter:image" content="https://mejv.pro/player/assets/og.png">
+  <link rel="icon" href="https://mejv.pro/player/assets/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="https://mejv.pro/player/assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="https://mejv.pro/player/assets/apple-touch-icon.png">
+  
+  <link rel="manifest" href="/player/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="MEJV Player">
+  <meta name="application-name" content="MEJV Player">
 
-<link rel="icon" href="/player/assets/icon.svg" type="image/svg+xml">
-<link rel="icon" href="/player/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/player/assets/apple-touch-icon.png">
-<link rel="manifest" href="/player/site.webmanifest">
-<meta name="apple-mobile-web-app-title" content="MEJV Player">
-<meta name="application-name" content="MEJV Player">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="/player/styles.css">
-<script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "MEJV Player",
-  "operatingSystem": "Android 8.0+",
-  "applicationCategory": "MultimediaApplication",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-  "downloadUrl": "https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk",
-  "codeRepository": "https://github.com/DrkBotBase/mejv_player",
-  "description": "Reproductor gratuito de YouTube Music para Android y TV, con letras palabra por palabra, mixes en el dispositivo y temas.",
-  "url": "https://mejv.pro/player/"
-}
-</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MEJV Player",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "1.0.2",
+    "offers": {
+      "@type": "Offer",
+      "price": "5",
+      "priceCurrency": "USD",
+      "description": "Licencia de pago único para hasta 3 dispositivos con la misma clave."
+    },
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "downloadUrl": "https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk",
+    "codeRepository": "https://github.com/DrkBotBase/mejv_player",
+    "image": "https://mejv.pro/player/assets/logo.png",
+    "url": "https://mejv.pro/player/",
+    "author": { "@type": "Organization", "name": "MEJV Player" },
+    "publisher": { "@type": "Organization", "name": "MEJV Player" },
+    "description": "Reproductor de audio y video para Android y Android TV, con letras palabra por palabra, modo DJ, descargas sin conexión, temas y cero anuncios.",
+    "featureList": [
+      "Reproductor de audio y video para Android y Android TV",
+      "Letras palabra por palabra",
+      "Modo DJ y Sing",
+      "Descargas para escuchar sin conexión",
+      "Video en pantalla (picture-in-picture)",
+      "Temas y Looks personalizables",
+      "Compatible con Android Auto",
+      "Sin anuncios ni rastreo",
+      "Actualizaciones gratis de por vida",
+      "Código abierto bajo GPL-3.0"
+    ],
+    "screenshot": [
+      "https://raw.githubusercontent.com/DrkBotBase/mejv_player/refs/heads/main/screenshots/mejv_player_audio.jpg",
+      "https://raw.githubusercontent.com/DrkBotBase/mejv_player/refs/heads/main/screenshots/tv-player.jpg"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿En qué dispositivos funciona MEJV Player?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En Android 8.0 o superior, Android TV y Google TV: teléfonos, tablets, televisores y también en el coche con Android Auto. La misma app y la misma clave, con una interfaz adaptada a cada pantalla."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuántos dispositivos puedo usar con una clave?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hasta 3 dispositivos con la misma key. Puedes combinar, por ejemplo, tu teléfono, una tablet y tu Android TV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es una suscripción mensual?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Es un pago único de 5 USD. No hay renovaciones ni cargos recurrentes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Tiene anuncios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. MEJV Player no muestra anuncios. Reproduce tu música y tus videos sin interrupciones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Las actualizaciones cuestan extra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Las actualizaciones son gratis de por vida: la app comprueba GitHub y te avisa cuando hay una versión nueva. Pagas una vez y recibes las nuevas versiones sin costo adicional."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué Play Protect avisa al instalar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Porque el APK se instala fuera de Play Store y el paquete es nuevo: Google todavía no tiene historial de descargas. Pulsa Más detalles → Instalar de todos modos. El código es abierto y puedes revisarlo en GitHub."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿MEJV Player es de código abierto?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Es software libre bajo GPL-3.0 y su repositorio está en GitHub: puedes usarlo, estudiarlo, modificarlo y compartirlo."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============ Tokens ============ */
+    :root {
+      --bg: #05070C;
+      --bg-soft: #080C13;
+      --surface: #0B1019;
+      --surface-2: #111827;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #EEF4FA;
+      --muted: #9AA8BA;
+      --lime: #b6f000;
+      --lime-soft: #D7FF7A;
+      --sky: #22D3EE;
+      --blue: #2f7bff;
+      --ink: #06110C;
+      --grad-brand: linear-gradient(96deg, #38CFFF 0%, #8FE36A 55%, #B6F000 100%);
+      --grad-cta: linear-gradient(96deg, #38CFFF 0%, #8FE36A 55%, #B6F000 100%);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-lg: 0 40px 100px -30px rgba(0, 0, 0, 0.75);
+      --font-display: 'Righteous', system-ui, sans-serif;
+      --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============ Reset & base ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    ::selection { background: rgba(182, 240, 0, 0.35); color: #fff; }
+    :focus-visible {
+      outline: 2px solid var(--lime-soft);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 200;
+      padding: 10px 16px; border-radius: 10px;
+      background: var(--lime-soft); color: var(--ink); font-weight: 600;
+      transform: translateY(-160%); transition: transform 0.2s var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ============ Layout helpers ============ */
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: clamp(64px, 9vw, 116px) 0; position: relative; }
+    .section-head { max-width: 700px; margin-bottom: clamp(36px, 5vw, 56px); }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--lime-soft); margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: ""; width: 22px; height: 2px; border-radius: 2px;
+      background: var(--grad-brand);
+    }
+    .section-head.center .eyebrow::before { display: none; }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+    }
+    .lead { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.125rem); margin-top: 16px; }
+    .grad-text {
+      background: var(--grad-brand);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+
+    /* ============ Buttons ============ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 24px; border-radius: 999px;
+      font-weight: 600; font-size: 0.95rem; line-height: 1;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+      touch-action: manipulation;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary {
+      background: var(--grad-cta); color: var(--ink);
+      box-shadow: 0 12px 32px -12px rgba(182, 240, 0, 0.65);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(182, 240, 0, 0.75); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost {
+      border: 1px solid var(--border-strong); color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-2px); }
+    .btn-sm { min-height: 44px; padding: 0 18px; font-size: 0.875rem; }
+
+    /* ============ Header ============ */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled,
+    .site-header.menu-open {
+      background: rgba(5, 7, 12, 0.82);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border-bottom-color: var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-img {
+      width: 38px; height: 38px; flex: none; object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(56, 207, 255, 0.28));
+    }
+    .brand-img--sm { width: 22px; height: 22px; }
+    .brand-name { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.02em; }
+    .brand-name span { color: var(--lime-soft); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 12px 16px; border-radius: 999px; font-size: 0.9rem;
+      color: var(--muted); transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-link {
+      width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+      border: 1px solid var(--border); color: var(--muted);
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+    .icon-link:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
+    .icon-link svg { width: 20px; height: 20px; fill: currentColor; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); place-items: center; }
+    .menu-toggle svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+    .menu-toggle .icon-close { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+    .mobile-menu {
+      max-height: 0; opacity: 0; visibility: hidden; overflow: hidden;
+      transform: translateY(-10px);
+      margin-top: 0; padding: 0 16px;
+      border: 1px solid transparent; border-radius: 20px;
+      background: rgba(5, 7, 12, 0.98);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+      transition:
+        max-height 0.4s var(--ease), opacity 0.25s var(--ease),
+        transform 0.4s var(--ease), padding 0.4s var(--ease),
+        margin 0.4s var(--ease), border-color 0.3s var(--ease),
+        visibility 0.4s;
+    }
+    .mobile-menu.open {
+      max-height: 460px;
+      max-height: min(460px, calc(100dvh - 84px));
+      overflow-y: auto; overscroll-behavior: contain;
+      opacity: 1; visibility: visible; transform: none;
+      margin-top: 8px; padding: 8px 16px 16px;
+      border-color: var(--border);
+    }
+    .mobile-menu a {
+      display: block; padding: 13px 4px; font-size: 1rem; color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover, .mobile-menu a:focus-visible { color: var(--text); }
+    .mobile-menu a:last-of-type { border-bottom: 0; }
+    .mobile-menu .btn { margin-top: 12px; width: 100%; color: var(--ink); }
+
+    /* ============ Hero ============ */
+    .hero {
+      position: relative;
+      padding: clamp(120px, 16vh, 168px) 0 clamp(56px, 8vw, 100px);
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      filter: blur(90px); opacity: 0.5;
+    }
+    .hero::before {
+      width: 560px; height: 560px; top: -180px; left: -160px;
+      background: radial-gradient(circle, rgba(182, 240, 0, 0.45), transparent 65%);
+    }
+    .hero::after {
+      width: 640px; height: 640px; top: 40px; right: -240px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 65%);
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 64px); align-items: center;
+    }
+    .version-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px 7px 7px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.04);
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 24px;
+    }
+    .version-pill strong {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: rgba(182, 240, 0, 0.16); color: var(--lime-soft);
+    }
+    .version-pill strong::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(2.3rem, 5.4vw, 4.05rem);
+      line-height: 1.05; letter-spacing: 0.005em;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.14rem);
+      max-width: 560px; margin-top: 22px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      margin-top: 26px; font-size: 0.82rem; color: var(--muted);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; stroke: var(--lime-soft); fill: none; stroke-width: 2; }
+    .code-inline {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* --- Hero visual / devices --- */
+    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 540px; }
+    .glow-ring {
+      position: absolute; width: 460px; height: 460px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 0 120px rgba(34, 211, 238, 0.12);
+    }
+    .glow-ring::after {
+      content: ""; position: absolute; inset: 48px; border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.07);
+    }
+    .phone {
+      position: relative; z-index: 3; flex: none;
+      width: 232px; padding: 9px; border-radius: 44px;
+      background: linear-gradient(160deg, #111827, #0B1019 45%, #111827);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 0, 0, 0.6) inset;
+      transform: rotate(-5deg);
+    }
+    .phone-screen {
+      position: relative; aspect-ratio: 1080 / 2436;
+      border-radius: 36px; overflow: hidden;
+      background: #0B1019;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .phone-shot {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; object-position: top center;
+    }
+    .tv-card {
+      position: relative; z-index: 2; flex: none; width: 232px;
+      transform: rotate(3deg) translateY(46px);
+    }
+    .tv-frame {
+      border-radius: 18px; padding: 7px;
+      background: linear-gradient(160deg, #111827, #0B1311);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-lg);
+    }
+    .tv-screen {
+      position: relative; border-radius: 12px; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #0B1019;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tv-shot {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; object-position: center;
+    }
+    .tv-stand { width: 90px; height: 16px; margin: -2px auto 0; background: linear-gradient(180deg, #111827, transparent); border-radius: 0 0 10px 10px; }
+
+    .float-chip {
+      position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;
+      background: rgba(20, 16, 33, 0.85); border: 1px solid var(--border-strong);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+      animation: float 7s ease-in-out infinite;
+    }
+    .float-chip svg { width: 14px; height: 14px; stroke: var(--lime-soft); fill: none; stroke-width: 2; }
+    .chip-a { top: 38px; left: 4px; }
+    .chip-b { bottom: 14px; left: 12%; animation-delay: -3.5s; }
+    .chip-c { top: 96px; right: 4px; animation-delay: -1.8s; }
+
+    /* ============ Platform strip ============ */
+    .platforms { border-block: 1px solid var(--border); background: rgba(255, 255, 255, 0.015); }
+    .platforms-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 14px 36px; padding: 22px 0;
+    }
+    .platforms-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .platform-item { display: inline-flex; align-items: center; gap: 8px; color: #C5D2DF; font-size: 0.86rem; font-weight: 500; }
+    .platform-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .platform-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--lime); margin-left: 18px; }
+
+    /* ============ Features ============ */
+    .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feature-card {
+      position: relative; padding: 28px; border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease), border-color 0.25s, background-color 0.25s;
+      overflow: hidden;
+    }
+    .feature-card::after {
+      content: ""; position: absolute; width: 180px; height: 180px; top: -90px; right: -90px;
+      background: radial-gradient(circle, rgba(182, 240, 0, 0.16), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(182, 240, 0, 0.35); }
+    .feature-card:hover::after { opacity: 1; }
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+      background: rgba(182, 240, 0, 0.1); border: 1px solid rgba(182, 240, 0, 0.22);
+      margin-bottom: 20px;
+    }
+    .feature-icon svg { width: 22px; height: 22px; color: var(--lime-soft); stroke: var(--lime-soft); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+    /* ============ Import playlists ============ */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 72px); align-items: center; }
+    .check-list { display: grid; gap: 14px; margin-top: 28px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.94rem; color: #D6E2EC; }
+    .check-list svg { flex: none; width: 20px; height: 20px; margin-top: 2px; stroke: var(--lime-soft); fill: none; stroke-width: 2; }
+    .check-list strong { color: var(--text); font-weight: 600; }
+    .import-card {
+      position: relative; padding: 26px; border-radius: var(--radius-xl);
+      background: linear-gradient(160deg, #101A24, #080C13);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+    .import-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+      background: linear-gradient(145deg, rgba(182, 240, 0, 0.4), transparent 40%, rgba(34, 211, 238, 0.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .import-arrow {
+      display: grid; place-items: center; height: 42px; color: var(--lime-soft);
+    }
+    .import-arrow svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .library-card { border-radius: 16px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); padding: 14px; }
+    .library-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .library-title { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; }
+    .library-title .brand-img { filter: none; }
+    .library-count { font-size: 0.7rem; color: var(--muted); }
+    .library-row { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    .library-row:first-of-type { border-top: 0; }
+    .album-thumb { width: 30px; height: 30px; border-radius: 7px; flex: none; }
+    .album-thumb.a { background: linear-gradient(135deg, #B6F000, #22D3EE); }
+    .album-thumb.b { background: linear-gradient(135deg, #2F7BFF, #22D3EE); }
+    .album-thumb.c { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+    .album-thumb.d { background: linear-gradient(135deg, #10B981, #84CC16); }
+    .library-meta { min-width: 0; }
+    .library-song { font-size: 0.78rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .library-artist { font-size: 0.68rem; color: var(--muted); }
+    .library-dur { margin-left: auto; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* ============ Themes / customization ============ */
+    .theme-demo {
+      --demo-a: #38E8FF;
+      --demo-b: #9D6BFF;
+      border-radius: var(--radius-xl); padding: 26px;
+      background: linear-gradient(160deg, #0B1019, #0B1019);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      position: relative; overflow: hidden;
+    }
+    .theme-demo::before {
+      content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      top: -80px; right: -60px; filter: blur(60px); opacity: 0.5;
+      background: radial-gradient(circle, var(--demo-a), transparent 70%);
+      transition: background 0.4s;
+    }
+    .demo-player { position: relative; display: flex; align-items: center; gap: 16px; }
+    .demo-cover {
+      width: 76px; height: 76px; border-radius: 18px; flex: none;
+      background: linear-gradient(145deg, var(--demo-a), var(--demo-b));
+      display: grid; place-items: center;
+      box-shadow: 0 14px 30px -14px var(--demo-a);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    .demo-cover svg { width: 26px; height: 26px; fill: rgba(5, 7, 12, 0.75); }
+    .demo-info { min-width: 0; flex: 1; }
+    .demo-title { font-size: 0.98rem; font-weight: 600; }
+    .demo-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .demo-badge {
+      display: inline-block; margin-top: 8px; font-size: 0.66rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 99px; letter-spacing: 0.06em; text-transform: uppercase;
+      background: color-mix(in srgb, var(--demo-a) 18%, transparent);
+      color: var(--demo-a); border: 1px solid color-mix(in srgb, var(--demo-a) 35%, transparent);
+      transition: color 0.4s, background 0.4s;
+    }
+    .demo-progress { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); margin-top: 18px; overflow: hidden; }
+    .demo-progress span { display: block; width: 45%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--demo-a), var(--demo-b)); transition: background 0.4s; }
+    .demo-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 16px; color: rgba(255, 255, 255, 0.7); }
+    .demo-controls svg { width: 17px; height: 17px; fill: currentColor; }
+    .demo-controls .demo-play {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--demo-a), var(--demo-b)); color: var(--ink);
+      transition: background 0.4s;
+    }
+    .demo-controls .demo-play svg { width: 16px; height: 16px; fill: var(--ink); margin-left: 2px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .swatch {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+      padding: 9px 14px 9px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
+      font-size: 0.76rem; color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .swatch:hover { border-color: var(--border-strong); color: var(--text); }
+    .swatch[aria-pressed="true"] { border-color: rgba(215, 255, 122, 0.6); color: var(--text); background: rgba(182, 240, 0, 0.08); }
+    .swatch-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+    .looks-link { margin-top: 26px; }
+
+    /* ============ Pricing ============ */
+    .pricing-wrap { display: grid; place-items: center; }
+    .price-card {
+      position: relative; width: min(620px, 100%);
+      border-radius: var(--radius-xl); padding: clamp(28px, 5vw, 44px);
+      background: linear-gradient(165deg, #080C13, #0B1019 65%);
+      border: 1px solid rgba(182, 240, 0, 0.3);
+      box-shadow: 0 50px 120px -40px rgba(182, 240, 0, 0.35);
+      overflow: hidden;
+    }
+    .price-card::before {
+      content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
+      top: -160px; right: -120px; filter: blur(70px); opacity: 0.55;
+      background: radial-gradient(circle, rgba(182, 240, 0, 0.55), transparent 70%);
+      pointer-events: none;
+    }
+    .price-top { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .price-label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime-soft); font-weight: 600; }
+    .price-amount { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
+    .price-amount .num { font-family: var(--font-display); font-size: clamp(3.2rem, 8vw, 4.4rem); line-height: 1; }
+    .price-amount .cur { font-size: 1.4rem; font-weight: 600; color: var(--lime-soft); }
+    .price-amount .once {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: var(--muted);
+    }
+    .price-tag {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+      border-radius: 99px; font-size: 0.72rem; font-weight: 600;
+      background: rgba(182, 240, 0, 0.14); color: var(--lime-soft);
+      border: 1px solid rgba(182, 240, 0, 0.3);
+    }
+    .price-tag svg { width: 13px; height: 13px; fill: currentColor; }
+    .price-desc { position: relative; color: var(--muted); font-size: 0.94rem; margin-top: 12px; }
+    .price-features {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 18px;
+      margin: 26px 0 28px; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .price-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.86rem; color: #D6E2EC; }
+    .price-features svg { flex: none; width: 17px; height: 17px; margin-top: 3px; stroke: var(--lime-soft); fill: none; stroke-width: 2.4; }
+    .price-note { position: relative; display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--muted); margin-top: 16px; justify-content: center; text-align: center; }
+    .price-note svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; flex: none; }
+    .price-note a { color: var(--lime-soft); text-decoration: underline; text-underline-offset: 3px; }
+    .price-card .btn { width: 100%; }
+
+    /* ============ Download ============ */
+    .download-panel {
+      position: relative; border-radius: var(--radius-xl); overflow: hidden;
+      background: linear-gradient(150deg, #080C13, #0B1019 60%);
+      border: 1px solid var(--border);
+      padding: clamp(26px, 5vw, 52px);
+    }
+    .download-panel::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      bottom: -220px; left: -120px; filter: blur(80px); opacity: 0.4;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.6), transparent 70%);
+      pointer-events: none;
+    }
+    .download-grid { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
+    .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+    .download-meta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .steps { display: grid; gap: 18px; margin-top: 24px; counter-reset: step; }
+    .steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 0.92rem; color: var(--muted); }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      flex: none; width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; color: var(--ink);
+      background: var(--grad-cta);
+    }
+    .steps strong { color: var(--text); font-weight: 600; }
+    .code-card {
+      position: relative; border-radius: var(--radius-lg);
+      border: 1px dashed rgba(220, 250, 126, 0.5);
+      background: rgba(5, 7, 12, 0.6);
+      padding: 26px; text-align: center;
+    }
+    .code-card .downloader-mark {
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 15px;
+      display: grid; place-items: center; background: rgba(182, 240, 0, 0.12);
+      border: 1px solid rgba(182, 240, 0, 0.25);
+    }
+    .downloader-mark svg { width: 24px; height: 24px; stroke: var(--lime-soft); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .code-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .code-value {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      letter-spacing: 0.16em; line-height: 1.2; margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+      background: var(--grad-brand); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      padding-left: 0.16em;
+    }
+    .code-hint { font-size: 0.76rem; color: var(--muted); margin-bottom: 18px; }
+    .copy-btn { width: 100%; }
+    .copy-feedback { min-height: 20px; margin-top: 8px; font-size: 0.76rem; color: #6EE7B7; }
+
+    /* ============ FAQ ============ */
+    .faq { max-width: 800px; margin-inline: auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 20px 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      font-size: 0.98rem; font-weight: 500;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .plus {
+      flex: none; width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--border-strong); display: grid; place-items: center;
+      transition: transform 0.25s var(--ease), background-color 0.25s, border-color 0.25s;
+    }
+    .faq-item summary .plus svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .faq-item[open] summary .plus { transform: rotate(45deg); background: rgba(182, 240, 0, 0.15); border-color: rgba(182, 240, 0, 0.45); }
+    .faq-answer { padding: 0 44px 22px 4px; color: var(--muted); font-size: 0.9rem; max-width: 68ch; }
+    .faq-answer a { color: var(--lime-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ============ CTA final ============ */
+    .final-card {
+      position: relative; text-align: center; overflow: hidden;
+      padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 60px);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(80% 120% at 50% -20%, rgba(56, 207, 255, 0.18), transparent 60%),
+        radial-gradient(70% 100% at 80% 120%, rgba(182, 240, 0, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    .final-logo {
+      width: 88px; height: 88px; object-fit: contain; margin: 0 auto 22px;
+      filter: drop-shadow(0 10px 30px rgba(56, 207, 255, 0.32));
+    }
+    .final-card .lead { max-width: 48ch; margin: 14px auto 0; }
+    .final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .final-meta { margin-top: 18px; color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+
+    /* ============ Footer ============ */
+    .site-footer { border-top: 1px solid var(--border); padding: 48px 0 32px; position: relative; overflow: hidden; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+    .footer-brand { max-width: 320px; }
+    .site-footer .brand-img { width: 32px; height: 32px; }
+    .footer-brand p { color: var(--muted); font-size: 0.86rem; margin-top: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 36px 56px; }
+    .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+    .footer-col a { display: block; padding: 5px 0; font-size: 0.86rem; color: #C5D2DF; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--lime-soft); }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
+      font-size: 0.76rem; color: var(--muted);
+    }
+    .footer-bottom .version { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-bottom .version i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); display: inline-block; }
+    .footer-heart { display: inline-flex; align-items: center; gap: 6px; }
+    .footer-heart svg { width: 13px; height: 13px; fill: var(--lime); }
+
+    /* ============ Reveal animation ============ */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+    .reveal.d3 { transition-delay: 0.24s; }
+
+    /* ============ Keyframes ============ */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 1120px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-content { max-width: 680px; }
+      .hero-visual { min-height: 520px; width: min(560px, 100%); margin-inline: auto; }
+      .split { grid-template-columns: 1fr; }
+      .download-grid { grid-template-columns: 1fr; }
+      .code-card { max-width: 420px; }
+    }
+    @media (min-width: 861px) {
+      .mobile-menu { display: none !important; }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; }
+      .nav-actions .btn { display: none; }
+      .nav { height: 64px; }
+      .hero { padding-top: 108px; }
+      .price-features { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-header {
+        background: rgba(5, 7, 12, 0.86);
+        -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+        border-bottom-color: var(--border);
+      }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 32px); }
+      .hero-visual { min-height: auto; display: flex; flex-direction: column; gap: 28px; padding: 12px 0 0; }
+      .phone { width: min(240px, 82vw); transform: none; }
+      .tv-card { width: min(300px, 92vw); transform: none; }
+      .glow-ring { display: none; }
+      .float-chip { display: none; }
+      .chip-b { display: inline-flex; position: static; animation: none; }
+      .hero-meta { gap: 8px 12px; }
+      .platforms-inner { gap: 10px 20px; }
+      .platform-item .dot { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .price-top { flex-direction: column; }
+      .footer-links { gap: 28px 40px; }
+      .faq-answer { padding-right: 8px; }
+      .code-card { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<div class="aura" aria-hidden="true">
-  <span class="aura__a"></span>
-  <span class="aura__b"></span>
-  <span class="aura__c"></span>
-  <span class="grain"></span>
-</div>
-
-<header class="nav" id="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="MEJV Player, inicio">
-      <img src="/player/assets/logo.png" width="38" height="38" alt="" class="brand__img">
-      <span class="brand__name">MEJV<span> Player</span></span>
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#features">Características</a>
-      <a href="#temas">Temas</a>
-      <a href="#instalar">Instalar</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
-    <div class="nav__cta">
-      <a class="ghost" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener" aria-label="Código fuente en GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.11-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.21 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92v2.85c0 .27.18.59.69.49A10.13 10.13 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" fill="currentColor"/></svg>
-      </a>
-      <a class="btn btn--sm" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Descargar
-      </a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-<section class="hero" id="top">
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Gratis · Sin anuncios · Código abierto</p>
-      <h1>Tu música.<br><span class="grad">ilimitada.</span></h1>
-      <p class="lead">MEJV Player es un reproductor de YouTube Music para Android y TV: letras que se encienden palabra por palabra, mixes hechos en tu teléfono y temas para dejarlo a tu gusto.</p>
-
-      <div class="hero__actions">
-        <a class="btn btn--lg" id="download" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Descargar APK
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav" aria-label="Principal">
+        <a class="brand" href="#inicio" aria-label="MEJV Player, ir al inicio">
+          <img class="brand-img" src="https://mejv.pro/player/assets/logo.png" width="38" height="38" alt="" />
+          <span class="brand-name">MEJV <span>Player</span></span>
         </a>
-        <a class="btn btn--ghost btn--lg" href="#instalar">Cómo instalarlo</a>
+
+        <div class="nav-links">
+          <a href="#caracteristicas">Características</a>
+          <a href="#playlists">Playlists</a>
+          <a href="#personalizacion">Temas</a>
+          <a href="#precio">Precio</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="icon-link" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer" aria-label="Ver el repositorio en GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="btn btn-primary btn-sm" href="#descargar">
+            Descargar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú de navegación">
+            <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#caracteristicas">Características</a>
+        <a href="#playlists">Playlists</a>
+        <a href="#personalizacion">Temas</a>
+        <a href="#precio">Precio</a>
+        <a href="#descargar">Descargar</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#descargar">Descargar ahora</a>
       </div>
-
-      <p class="meta">
-        <span id="version">v1.0.0</span><span class="sep" aria-hidden="true">·</span><span id="size">32,5 MB</span><span class="sep" aria-hidden="true">·</span>Android 8.0+<span class="sep" aria-hidden="true">·</span>Móvil y TV
-      </p>
-
-      <ul class="badges">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Sin cuentas ni rastreo</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Funciona sin conexión</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> GPL-3.0</li>
-      </ul>
     </div>
+  </header>
 
-    <div class="hero__art">
-      <div class="phone" aria-hidden="true">
-        <div class="phone__screen">
-          <div class="phone__bar"><span id="clock">21:41</span><span class="phone__icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5C8.4 5.5 15.6 5.5 20 9.5M7 13c2.8-2.5 7.2-2.5 10 0M10 16.4c1.1-.9 2.9-.9 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4.5" y="9" width="11" height="6" rx="1.2" fill="currentColor"/><path d="M21 10.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-
-          <div class="cover" aria-hidden="true">
-            <span class="cover__glow"></span>
-            <img src="/player/assets/logo.png" width="110" height="110" alt="">
-            <span class="cover__tag">MEJV Player</span>
-          </div>
-
-          <div class="track">
-            <div class="track__text">
-              <p class="track__title">Canciones que se sienten</p>
-              <p class="track__artist">Tu artista favorito</p>
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="version-pill">
+              <strong>v1.0.2</strong>
+              Android y Android TV
             </div>
-            <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4S3.6 15.2 3.6 9.3A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.4 3.3c0 5.9-8.4 11.1-8.4 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <h1>Tu música y tus videos, en <span class="grad-text">un solo reproductor</span>.</h1>
+            <p class="hero-sub">
+              MEJV Player reproduce audio y video en tu teléfono, tablet o TV. Letras, modo DJ,
+              descargas sin conexión y cero anuncios. <strong>Págalo una vez: 5 USD</strong> y disfrútalo para siempre.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#descargar">
+                Descargar ahora
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                Ver en GitHub
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Sin anuncios
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Pago único
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                3 dispositivos
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Código abierto
+              </span>
+              <span>Código Downloader: <span class="code-inline">1180023</span></span>
+            </div>
           </div>
 
-          <div class="lyrics" aria-hidden="true">
-            <p class="lyrics__line">y la noche</p>
-            <p class="lyrics__line lyrics__line--on">se <em>enciende</em> contigo</p>
-            <p class="lyrics__line">como esta canción</p>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glow-ring"></div>
+
+            <div class="phone">
+              <div class="phone-screen">
+                <img
+                  class="phone-shot"
+                  src="https://raw.githubusercontent.com/DrkBotBase/mejv_player/refs/heads/main/screenshots/mejv_player_audio.jpg"
+                  alt=""
+                  width="1080" height="2436"
+                  loading="eager" decoding="async" fetchpriority="high"
+                />
+              </div>
+            </div>
+
+            <div class="tv-card">
+              <div class="tv-frame">
+                <div class="tv-screen">
+                  <img
+                    class="tv-shot"
+                    src="https://raw.githubusercontent.com/DrkBotBase/mejv_player/refs/heads/main/screenshots/tv-player.jpg"
+                    alt=""
+                    width="1280" height="720"
+                    loading="eager" decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="tv-stand"></div>
+            </div>
+
+            <span class="float-chip chip-a">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargas offline
+            </span>
+            <span class="float-chip chip-c">
+              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              Letras sincronizadas
+            </span>
+            <span class="float-chip chip-b">
+              <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+              Modo DJ
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Platforms ================= -->
+    <div class="platforms" aria-label="Plataformas compatibles">
+      <div class="container">
+        <div class="platforms-inner">
+          <span class="platforms-label">Funciona en</span>
+          <span class="platform-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            Android
+          </span>
+          <span class="platform-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            Android TV
+          </span>
+          <span class="platform-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            Google TV
+          </span>
+          <span class="platform-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 8l2 5v4H4v-4Z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>
+            Android Auto
+          </span>
+          <span class="platform-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+            Código abierto
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Features ================= -->
+    <section class="section" id="caracteristicas">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Todo incluido</span>
+          <h2>Funciones premium.<br />Cero anuncios.</h2>
+          <p class="lead">Un reproductor completo para audio y video, sin suscripciones ni interrupciones. Todo lo que necesitas ya viene dentro.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/></svg>
+            </div>
+            <h3>Video en pantalla</h3>
+            <p>Sigue viendo mientras haces otra cosa con la ventana flotante y el modo picture-in-picture.</p>
+          </article>
+
+          <article class="feature-card reveal d1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5"/></svg>
+            </div>
+            <h3>Descargas offline</h3>
+            <p>Guarda tus canciones y videos para escucharlos sin conexión, donde sea y sin gastar datos.</p>
+          </article>
+
+          <article class="feature-card reveal d2">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h7M4 14h10M4 18h6"/><path d="M17 8.5v7.2a2.6 2.6 0 1 1-1.6-2.4"/></svg>
+            </div>
+            <h3>Letras palabra por palabra</h3>
+            <p>Se encienden al ritmo de la canción, con traducción al vuelo y sincronización manual.</p>
+          </article>
+
+          <article class="feature-card reveal d3">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
+            </div>
+            <h3>Modo DJ</h3>
+            <p>Transiciones, efectos y control de dos pistas para pinchar desde el móvil como en una sesión.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+            </div>
+            <h3>Sing</h3>
+            <p>Canta encima de la canción, quita la voz y guarda tu versión para escucharla cuando quieras.</p>
+          </article>
+
+          <article class="feature-card reveal d1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5v-7A2.5 2.5 0 0 1 6.5 6h7L18 3.5v17L13.5 18h-7A2.5 2.5 0 0 1 4 15.5Z"/><path d="M20.5 9.5a4 4 0 0 1 0 5"/></svg>
+            </div>
+            <h3>TV, coche y mando</h3>
+            <p>Android TV y Google TV, Android Auto para el coche y control desde el navegador del móvil.</p>
+          </article>
+
+          <article class="feature-card reveal d2">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.9 0-1.4-1.2-1.7-1.2-2.9 0-1 .8-1.8 1.9-1.8h1.7A4.2 4.2 0 0 0 20.5 9c0-3.1-3.8-5.5-8.5-5.5Z"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>Temas: Looks</h3>
+            <p>Docenas de estilos, fondos y colores. Crea el tuyo y compártelo con un código.</p>
+          </article>
+
+          <article class="feature-card reveal d3">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8.1 7 9.5 4-1.4 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+            </div>
+            <h3>Sin anuncios ni rastreo</h3>
+            <p>Sin publicidad, sin cuentas obligatorias y sin telemetría. Código abierto bajo GPL-3.0.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.9-4M20 12a8 8 0 0 1-14.9 4"/><path d="M18.5 4v4.5H14M5.5 20v-4.5H10"/></svg>
+            </div>
+            <h3>Se actualiza sola</h3>
+            <p>Comprueba las novedades en GitHub y te avisa cuando hay versión nueva. Sin tiendas de por medio.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Import playlists ================= -->
+    <section class="section" id="playlists">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <span class="eyebrow">Tus playlists</span>
+            <h2>Trae tu música de los servicios de streaming más populares.</h2>
+            <p class="lead">No empieces de cero. Importa tus playlists favoritas y tenlas todas dentro de MEJV Player, listas para reproducir.</p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Todo unificado en una sola biblioteca, sin cambiar de app.</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="progress" aria-hidden="true"><span></span></div>
-          <div class="times" aria-hidden="true"><span>1:24</span><span>3:48</span></div>
+          <div class="import-card reveal d1" aria-hidden="true">
+            <div class="import-arrow">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><polyline points="6 14 12 20 18 14"/></svg>
+            </div>
 
-          <div class="controls" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M16 5v14L6 12l10-7Z" fill="currentColor"/></svg>
-            <span class="controls__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l10-7L8 5Z" fill="currentColor"/></svg>
+            <div class="library-card">
+              <div class="library-head">
+                <span class="library-title">
+                  <img class="brand-img brand-img--sm" src="https://mejv.pro/player/assets/logo.png" width="22" height="22" alt="" />
+                  Mi biblioteca
+                </span>
+                <span class="library-count">192 canciones</span>
+              </div>
+              <div class="library-row">
+                <span class="album-thumb a"></span>
+                <span class="library-meta"><span class="library-song">Neon Nights</span><br /><span class="library-artist">MEJV Mix</span></span>
+                <span class="library-dur">3:57</span>
+              </div>
+              <div class="library-row">
+                <span class="album-thumb b"></span>
+                <span class="library-meta"><span class="library-song">Midnight Drive</span><br /><span class="library-artist">Synthwave Club</span></span>
+                <span class="library-dur">4:12</span>
+              </div>
+              <div class="library-row">
+                <span class="album-thumb c"></span>
+                <span class="library-meta"><span class="library-song">Golden Hour</span><br /><span class="library-artist">Sunset Radio</span></span>
+                <span class="library-dur">3:31</span>
+              </div>
+              <div class="library-row">
+                <span class="album-thumb d"></span>
+                <span class="library-meta"><span class="library-song">Green Room</span><br /><span class="library-artist">Lo-fi Sundays</span></span>
+                <span class="library-dur">2:48</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Customization ================= -->
+    <section class="section" id="personalizacion">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <span class="eyebrow">Looks</span>
+            <h2>Tu reproductor, <span class="grad-text">tu estilo</span>.</h2>
+            <p class="lead">Cada combinación de colores, fondos y tipografía es un Look: guárdalo, cámbialo cuando quieras y compártelo con un solo código.</p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                <span>Claro, oscuro o automático por hora.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                <span>Fondos animados e ilustraciones.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                <span>Looks de temporada, como Navidad.</span>
+              </li>
+            </ul>
+            <a class="btn btn-ghost looks-link" href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener noreferrer">
+              Ver la galería de Looks
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
 
-          <div class="eq" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="theme-demo reveal d1">
+            <div class="demo-player">
+              <div class="demo-cover">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="demo-info">
+                <p class="demo-title">Canciones que se sienten</p>
+                <p class="demo-sub">Tu artista favorito · Vista previa</p>
+                <span class="demo-badge" id="themeName">Aurora Glass</span>
+              </div>
+            </div>
+            <div class="demo-progress"><span></span></div>
+            <div class="demo-controls" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6 10 12l10 6z"/></svg>
+              <span class="demo-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10 6-10 6z"/></svg>
+            </div>
+
+            <div class="swatches" role="group" aria-label="Elige un Look para la vista previa">
+              <button class="swatch" data-a="#38E8FF" data-b="#9D6BFF" data-name="Aurora Glass" aria-pressed="true">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#38E8FF,#9D6BFF)"></span> Aurora Glass
+              </button>
+              <button class="swatch" data-a="#94A3B8" data-b="#1F2937" data-name="Graphite" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#94A3B8,#1F2937)"></span> Graphite
+              </button>
+              <button class="swatch" data-a="#FF8A00" data-b="#FF3D7F" data-name="Sunset Drive" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#FF8A00,#FF3D7F)"></span> Sunset Drive
+              </button>
+              <button class="swatch" data-a="#34D399" data-b="#0F5132" data-name="Forest Walk" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#0F5132)"></span> Forest Walk
+              </button>
+              <button class="swatch" data-a="#E5E7EB" data-b="#050505" data-name="Nothing" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#E5E7EB,#050505)"></span> Nothing
+              </button>
+              <button class="swatch" data-a="#2DD4BF" data-b="#0B3B3A" data-name="Evergreen" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#2DD4BF,#0B3B3A)"></span> Evergreen
+              </button>
+              <button class="swatch" data-a="#FF6B6B" data-b="#8C0F1F" data-name="Redline" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#FF6B6B,#8C0F1F)"></span> Redline
+              </button>
+              <button class="swatch" data-a="#E8F6FF" data-b="#7AA6BD" data-name="Glasshouse" aria-pressed="false">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#E8F6FF,#7AA6BD)"></span> Glasshouse
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Pricing ================= -->
+    <section class="section" id="precio">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Precio</span>
+          <h2>Una vez. Para siempre.</h2>
+          <p class="lead">Sin suscripciones, sin anuncios y sin sorpresas. Compras tu clave y la usas en tus dispositivos.</p>
+        </div>
+
+        <div class="pricing-wrap">
+          <div class="price-card reveal">
+            <div class="price-top">
+              <div>
+                <p class="price-label">Licencia completa</p>
+                <div class="price-amount">
+                  <span class="num">5</span><span class="cur">USD</span>
+                  <span class="once">pago único</span>
+                </div>
+              </div>
+              <span class="price-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.356-8-5.096 0-5.096 8 0 8 5.223 0 7.26-8 12.356-8Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                De por vida
+              </span>
+            </div>
+            <p class="price-desc">Una sola clave para <strong>hasta 3 dispositivos</strong>: tu teléfono, tu tablet y tu Android TV.</p>
+
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Todas las funciones premium</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sin anuncios, nunca</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Descargas para escuchar offline</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Letras y modo DJ</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Todos los temas y looks</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Actualizaciones gratis de por vida</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Android y Android TV</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Importa tus playlists</li>
+            </ul>
+
+            <a class="btn btn-primary" href="#descargar">
+              Descargar y activar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <p class="price-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Código abierto bajo GPL-3.0. Revísalo en <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Download ================= -->
+    <section class="section" id="descargar">
+      <div class="container">
+        <div class="download-panel reveal">
+          <div class="download-grid">
+            <div>
+              <span class="eyebrow">Descargar</span>
+              <h2>Instálalo en minutos.</h2>
+              <p class="lead">Descarga el APK directamente o, en Android TV, usa Downloader con el código <strong>1180023</strong>.</p>
+
+              <div class="download-actions">
+                <a class="btn btn-primary" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+                  Descargar APK
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5"/></svg>
+                </a>
+                <span class="download-meta">v1.0.2 · Android 8.0+ · Móvil y TV</span>
+              </div>
+
+              <ol class="steps">
+                <li><span>Descarga el APK con el botón o abre <strong>Downloader</strong> en tu TV.</span></li>
+                <li><span>Permite instalar apps desconocidas si Android lo pide. Si Play Protect avisa, elige <strong>Más detalles → Instalar de todos modos</strong>.</span></li>
+                <li><span>Abre <strong>MEJV Player</strong>, activa tu clave en hasta 3 dispositivos y a reproducir.</span></li>
+              </ol>
+            </div>
+
+            <div class="code-card">
+              <div class="downloader-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <p class="code-label">Código de Downloader</p>
+              <p class="code-value">1180023</p>
+              <p class="code-hint">Escríbelo en la app Downloader</p>
+              <button class="btn btn-primary copy-btn" id="copyCode" data-code="1180023">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyLabel">Copiar código</span>
+              </button>
+              <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Todo lo que quieres saber.</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details class="faq-item">
+            <summary>¿En qué dispositivos funciona MEJV Player?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">En Android 8.0 o superior, Android TV y Google TV: teléfonos, tablets, televisores y también en el coche con Android Auto. La misma app y la misma clave, con una interfaz adaptada a cada pantalla.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuántos dispositivos puedo usar con una clave?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">Hasta 3 dispositivos con la misma key. Puedes combinar, por ejemplo, tu teléfono, una tablet y tu Android TV.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Es una suscripción mensual?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">No. Es un pago único de 5 USD. No hay renovaciones ni cargos recurrentes.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Tiene anuncios?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">No. MEJV Player no muestra anuncios. Reproduce tu música y tus videos sin interrupciones.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Las actualizaciones cuestan extra?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">No. Las actualizaciones son gratis de por vida: la app comprueba GitHub y te avisa cuando hay una versión nueva. Pagas una vez y recibes las nuevas versiones sin costo adicional.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo importar mis playlists de las demás plataformas?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">Sí. Puedes traer tus playlists para tenerlas en una sola biblioteca dentro de MEJV Player.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo descargo la app?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">Descarga el APK desde esta página o, en tu TV, abre <strong>Downloader</strong> y escribe el código <strong>1180023</strong>. También puedes seguir el proyecto en <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué Play Protect avisa al instalar?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">Porque el APK se instala fuera de Play Store y el paquete es nuevo: Google todavía no tiene historial de descargas. Pulsa <strong>Más detalles</strong> → <strong>Instalar de todos modos</strong>. El código es abierto y puedes revisarlo en <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿MEJV Player es de código abierto?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer">Sí. Es software libre bajo GPL-3.0 y su repositorio está en GitHub: puedes usarlo, estudiarlo, modificarlo y compartirlo.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- ================= CTA final ================= -->
+    <section class="section" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final-card reveal">
+          <img class="final-logo" src="https://mejv.pro/player/assets/logo.png" width="88" height="88" alt="" loading="lazy" />
+          <h2 id="final-title">Ponle banda sonora a <span class="grad-text">todo</span>.</h2>
+          <p class="lead">Descarga MEJV Player y escucha como quieras: sin anuncios, con tus Looks y en todos tus dispositivos.</p>
+          <div class="final-actions">
+            <a class="btn btn-primary" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
+              Descargar APK
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#precio">Ver precio</a>
+            <a class="btn btn-ghost" href="https://ko-fi.com/mejv_" target="_blank" rel="noopener noreferrer">Apoyar</a>
+          </div>
+          <p class="final-meta">v1.0.2 · Android 8.0+ · Móvil y TV</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="MEJV Player, ir al inicio">
+            <img class="brand-img" src="https://mejv.pro/player/assets/logo.png" width="32" height="32" alt="" />
+            <span class="brand-name">MEJV <span>Player</span></span>
+          </a>
+          <p>Reproductor de audio y video para Android y Android TV. Música, video, letras y tu estilo, en un solo lugar.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Producto</h4>
+            <a href="#caracteristicas">Características</a>
+            <a href="#playlists">Playlists</a>
+            <a href="#personalizacion">Temas</a>
+            <a href="#precio">Precio</a>
+          </div>
+          <div class="footer-col">
+            <h4>Descargar</h4>
+            <a href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">Descargar APK</a>
+            <a href="#descargar">Código Downloader: 1180023</a>
+            <a href="#faq">Preguntas frecuentes</a>
+          </div>
+          <div class="footer-col">
+            <h4>Proyecto</h4>
+            <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/DrkBotBase/mejv_player/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+            <a href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener noreferrer">Temas</a>
+            <a href="https://github.com/DrkBotBase/mejv_player/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia GPL-3.0</a>
+            <a href="https://ko-fi.com/mejv_" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            <a href="https://www.paypal.com/donate/?business=marziosincro%40gmail.com&amp;currency_code=USD" target="_blank" rel="noopener noreferrer">PayPal</a>
           </div>
         </div>
       </div>
 
-      <div class="chip chip--1">Letras sincronizadas</div>
-      <div class="chip chip--2">Sin anuncios</div>
-      <div class="chip chip--3">Android Auto</div>
+      <div class="footer-bottom">
+        <span>© 2026 MEJV Player · Código abierto bajo GPL-3.0 · Proyecto independiente sin afiliación con Google.</span>
+        <span class="version"><i aria-hidden="true"></i> Versión 1.0.2</span>
+        <span class="footer-heart">
+          Hecho para Android y Android TV
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9Z"/></svg>
+        </span>
+      </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section class="features" id="features">
-  <div class="wrap">
-    <header class="shead">
-      <p class="eyebrow">Todo lo que hace</p>
-      <h2>Diseñado para escuchar <span class="grad">de verdad</span></h2>
-      <p class="sub">Lo que buscas de un reproductor, sin lo que sobra.</p>
-    </header>
+  <script>
+    (function () {
+      var header = document.getElementById('siteHeader');
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
 
-    <div class="grid">
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h7M4 14h10M4 18h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 8.5v7.2a2.6 2.6 0 1 1-1.6-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>Letras palabra por palabra</h3>
-        <p>Se encienden al ritmo de la canción. Traducción al vuelo, sincronización manual y opción de compartir la letra con la comunidad.</p>
-      </article>
+      // Header background on scroll
+      var onScroll = function () {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V9m4 11V6m4 12V8m4 10V5m4 12v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>Mixes en tu teléfono</h3>
-        <p>Mezclas y recomendaciones calculadas en el dispositivo. Tu historial no sale de tu móvil.</p>
-      </article>
+      // Mobile menu
+      var closeMenu = function () {
+        mobileMenu.classList.remove('open');
+        header.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+      };
+      menuToggle.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        header.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          closeMenu();
+          menuToggle.focus();
+        }
+      });
 
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>Sing</h3>
-        <p>Canta encima de la canción, quita la voz y guarda tu versión para escucharla cuando quieras.</p>
-      </article>
+      // Copy Downloader code
+      var copyBtn = document.getElementById('copyCode');
+      var copyLabel = document.getElementById('copyLabel');
+      var feedback = document.getElementById('copyFeedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var code = copyBtn.getAttribute('data-code');
+          var done = function () {
+            copyLabel.textContent = '¡Copiado!';
+            feedback.textContent = 'Código 1180023 copiado al portapapeles.';
+            setTimeout(function () {
+              copyLabel.textContent = 'Copiar código';
+              feedback.textContent = '';
+            }, 2600);
+          };
+          var fail = function () {
+            feedback.textContent = 'Selecciona el código y cópialo manualmente: 1180023';
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done).catch(fail);
+          } else {
+            var input = document.createElement('textarea');
+            input.value = code;
+            input.setAttribute('readonly', '');
+            input.style.position = 'absolute';
+            input.style.left = '-9999px';
+            document.body.appendChild(input);
+            input.select();
+            try {
+              document.execCommand('copy') ? done() : fail();
+            } catch (err) {
+              fail();
+            }
+            document.body.removeChild(input);
+          }
+        });
+      }
 
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>Modo DJ</h3>
-        <p>Transiciones, efectos y control de dos pistas para pinchar desde el móvil como en una sesión.</p>
-      </article>
+      // Theme preview swatches
+      var demo = document.querySelector('.theme-demo');
+      var themeName = document.getElementById('themeName');
+      document.querySelectorAll('.swatch').forEach(function (swatch) {
+        swatch.addEventListener('click', function () {
+          document.querySelectorAll('.swatch').forEach(function (s) {
+            s.setAttribute('aria-pressed', 'false');
+          });
+          swatch.setAttribute('aria-pressed', 'true');
+          demo.style.setProperty('--demo-a', swatch.getAttribute('data-a'));
+          demo.style.setProperty('--demo-b', swatch.getAttribute('data-b'));
+          themeName.textContent = swatch.getAttribute('data-name');
+        });
+      });
 
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m5 14v-7m5 7V7m5 12v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m4 8 5-3 5 4 5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg></span>
-        <h3>Replay</h3>
-        <p>Tus horas, artistas, canciones y hábitos en historias visuales. Un resumen de tu año musical, en tu mano.</p>
-      </article>
-
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5v-7A2.5 2.5 0 0 1 6.5 6h7L18 3.5v17L13.5 18h-7A2.5 2.5 0 0 1 4 15.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20.5 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        <h3>TV, coche y mando</h3>
-        <p>App para Android TV y Google TV, Android Auto para el coche y control desde el navegador de tu móvil.</p>
-      </article>
-
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.9 0-1.4-1.2-1.7-1.2-2.9 0-1 .8-1.8 1.9-1.8h1.7A4.2 4.2 0 0 0 20.5 9c0-3.1-3.8-5.5-8.5-5.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="9" r="1.2" fill="currentColor"/></svg></span>
-        <h3>Temas: Looks</h3>
-        <p>Docenas de estilos, fondos y colores. Crea el tuyo y compártelo con un código; la galería se amplía con la comunidad.</p>
-      </article>
-
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8.1 7 9.5 4-1.4 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Sin anuncios ni rastreo</h3>
-        <p>Sin publicidad, sin cuentas obligatorias y sin telemetría. Código abierto bajo GPL-3.0, auditable por cualquiera.</p>
-      </article>
-
-      <article class="card reveal">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.9-4M20 12a8 8 0 0 1-14.9 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 4v4.5H14M5.5 20v-4.5H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Se actualiza sola</h3>
-        <p>Comprueba las novedades desde GitHub y te avisa cuando hay versión nueva. Sin tiendas de por medio.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="looks" id="temas">
-  <div class="wrap looks__in">
-    <div class="looks__copy">
-      <p class="eyebrow">Looks</p>
-      <h2>Tu reproductor,<br><span class="grad">tu estilo</span></h2>
-      <p class="sub">Cambia colores, tipografía, fondos y formas. Cada combinación es un <em>Look</em>: guárdalo, cámbialo cuando quieras y compártelo con un solo código.</p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Claro, oscuro o automático por hora</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Fondos animados e ilustraciones</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg> Looks de temporada, como Navidad</li>
-      </ul>
-      <a class="btn btn--ghost" href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener">Ver la galería de Looks</a>
-    </div>
-
-    <div class="swatches" aria-label="Ejemplos de Looks">
-      <figure class="sw sw--aurora"><figcaption>Aurora Glass</figcaption></figure>
-      <figure class="sw sw--graphite"><figcaption>Graphite</figcaption></figure>
-      <figure class="sw sw--sunset"><figcaption>Sunset Drive</figcaption></figure>
-      <figure class="sw sw--forest"><figcaption>Forest Walk</figcaption></figure>
-      <figure class="sw sw--nothing"><figcaption>Nothing</figcaption></figure>
-      <figure class="sw sw--evergreen"><figcaption>Evergreen</figcaption></figure>
-      <figure class="sw sw--redline"><figcaption>Redline</figcaption></figure>
-      <figure class="sw sw--glasshouse"><figcaption>Glasshouse</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="install" id="instalar">
-  <div class="wrap">
-    <header class="shead">
-      <p class="eyebrow">Instalación</p>
-      <h2>Listo en <span class="grad">menos de un minuto</span></h2>
-      <p class="sub">Android 8.0 o superior. También en Android TV y Google TV.</p>
-    </header>
-
-    <div class="install__grid">
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step__n">1</span>
-          <div>
-            <h3>Descarga el APK</h3>
-            <p>Pulsa el botón y espera a que termine la descarga. Son unos <span id="size2">32,5 MB</span>.</p>
-          </div>
-        </li>
-        <li class="step reveal">
-          <span class="step__n">2</span>
-          <div>
-            <h3>Ábrelo y permite instalar</h3>
-            <p>Si es la primera vez, Android te pedirá permitir instalaciones desde tu navegador o gestor de archivos. Acepta y continúa.</p>
-          </div>
-        </li>
-        <li class="step reveal">
-          <span class="step__n">3</span>
-          <div>
-            <h3>Abre MEJV Player</h3>
-            <p>Sin cuenta puedes escuchar y explorar. Si inicias sesión con YouTube Music, tendrás tu biblioteca, listas y recomendaciones.</p>
-          </div>
-        </li>
-      </ol>
-
-      <aside class="panel">
-        <div class="panel__top">
-          <img src="/player/assets/logo.png" width="56" height="56" alt="" loading="lazy">
-          <div>
-            <p class="panel__name">MEJV Player</p>
-            <p class="panel__meta"><span id="version2">v1.0.0</span> · <span id="size3">32,5 MB</span></p>
-          </div>
-        </div>
-
-        <a class="btn btn--block" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Descargar MEJVPlayer.apk
-        </a>
-
-        <div class="sha">
-          <div class="sha__head">
-            <span>SHA-256</span>
-            <button class="copy" id="copy" type="button" aria-label="Copiar el SHA-256">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <code id="sha">683233685355db08e4d5223a9a4ddb61b655f0b770112f4a60b3903b250342b8</code>
-        </div>
-
-        <div class="notice">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5v5M12 16.8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.3 4.1 3.3 16.2A2 2 0 0 0 5 19.2h14a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          <p><strong>¿Play Protect dice que no es segura?</strong> Es el aviso normal de una app fuera de Play Store. Toca <em>Más detalles</em> → <em>Instalar de todos modos</em>.</p>
-        </div>
-
-        <div class="tv">
-          <h4>En Android TV / Google TV</h4>
-          <p>En la TV, abre <strong>Downloader</strong> e introduce el código <strong>1180023</strong>.</p>
-          <p>O desde el móvil: <strong>Ajustes → Altavoces, TVs y navegador</strong> y escribe la dirección que muestra.</p>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap faq__in">
-    <header class="shead shead--left">
-      <p class="eyebrow">Preguntas</p>
-      <h2>Lo que suele <span class="grad">preguntarse</span></h2>
-      <p class="faq__more">¿No encuentras tu duda? <a href="https://github.com/DrkBotBase/mejv_player/issues" target="_blank" rel="noopener">Abre una incidencia en GitHub</a> y te contestamos.</p>
-    </header>
-
-    <div class="faq__list">
-      <details>
-        <summary>¿Es gratis? ¿Tiene anuncios?</summary>
-        <p>Sí, es gratis y no tiene anuncios. Es software libre bajo GPL-3.0: puedes usarlo, estudiarlo, modificarlo y compartirlo. No hay cuentas obligatorias ni telemetría.</p>
-      </details>
-      <details>
-        <summary>¿Es la app oficial de YouTube Music?</summary>
-        <p>No. Es un cliente alternativo e independiente, no afiliado a Google, YouTube ni YouTube Music. Todas las marcas pertenecen a sus dueños.</p>
-      </details>
-      <details>
-        <summary>¿Por qué Play Protect avisa al instalar?</summary>
-        <p>Porque el APK se instala fuera de Play Store y el paquete es nuevo: Google todavía no tiene historial de descargas. No es un virus. Pulsa <em>Más detalles</em> → <em>Instalar de todos modos</em>. El SHA-256 de cada versión está publicado aquí y en la release.</p>
-      </details>
-      <details>
-        <summary>¿Cómo se actualiza?</summary>
-        <p>Desde la propia app: comprueba GitHub y te avisa cuando hay una versión nueva. También puedes descargar el APK más reciente en la página de releases.</p>
-      </details>
-      <details>
-        <summary>¿Funciona en TV y en el coche?</summary>
-        <p>Sí. La misma app sirve para Android TV y Google TV, y es compatible con Android Auto. En el coche puedes controlarla desde la pantalla; en la TV, desde el mando o desde el navegador del móvil.</p>
-      </details>
-      <details>
-        <summary>¿Qué necesito para escuchar mi biblioteca?</summary>
-        <p>Con una cuenta de YouTube Music tendrás tu biblioteca, listas y recomendaciones. Sin cuenta también puedes buscar y reproducir.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap final__in">
-    <img src="/player/assets/logo.png" width="88" height="88" alt="" loading="lazy" class="final__logo">
-    <h2>Ponle banda sonora a <span class="grad">todo</span></h2>
-    <p>Descarga MEJV Player y escucha como quieras: sin anuncios, ilimitada y con tu estilo.</p>
-    <div class="final__actions">
-      <a class="btn btn--lg" href="https://github.com/DrkBotBase/mejv_player/releases/latest/download/MEJVPlayer.apk">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Descargar APK
-      </a>
-      <button class="btn btn--ghost btn--lg" id="share" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 10.7 7.2-3.8M8.4 13.3l7.2 3.8" stroke="currentColor" stroke-width="1.8"/></svg>
-        Compartir
-      </button>
-      <a class="btn btn--ghost btn--lg" href="https://ko-fi.com/mejv_" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4S3.6 15.2 3.6 9.3A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.4 3.3c0 5.9-8.4 11.1-8.4 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        Apoyar
-      </a>
-    </div>
-    <p class="final__meta" id="final-meta">v1.0.0 · 32,5 MB · Android 8.0+</p>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div class="foot__brand">
-      <a class="brand" href="#top" aria-label="MEJV Player, inicio">
-        <img src="/player/assets/logo.png" width="32" height="32" alt="" loading="lazy">
-        <span class="brand__name">MEJV<span> Player</span></span>
-      </a>
-      <p>Tu música, ilimitada.</p>
-    </div>
-    <nav class="foot__links" aria-label="Enlaces">
-      <a href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/DrkBotBase/mejv_player/releases" target="_blank" rel="noopener">Versiones</a>
-      <a href="https://github.com/DrkBotBase/mejv_player/tree/main/themes" target="_blank" rel="noopener">Temas</a>
-      <a href="https://github.com/DrkBotBase/mejv_player/blob/main/LICENSE" target="_blank" rel="noopener">Licencia</a>
-      <a href="https://ko-fi.com/mejv_" target="_blank" rel="noopener">Ko-fi</a>
-      <a href="https://www.paypal.com/donate/?business=marziosincro%40gmail.com&amp;currency_code=USD" target="_blank" rel="noopener">PayPal</a>
-    </nav>
-  </div>
-  <div class="wrap foot__legal">
-    <p>MEJV Player es un proyecto independiente y no está afiliado a Google, YouTube, YouTube Music. Las marcas pertenecen a sus dueños.</p>
-    <p>© <span id="year">2026</span> MEJV Player · GPL-3.0-or-later</p>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="/player/app.js" defer></script>
+      // Reveal on scroll
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealItems = document.querySelectorAll('.reveal');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealItems.forEach(function (el) { observer.observe(el); });
+      }
+    })();
+  </script>
 </body>
 </html>
