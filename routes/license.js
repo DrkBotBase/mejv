@@ -19,6 +19,36 @@ const nextExpiry = () => new Date(Date.now() + license.tokenDays() * DAY_MS);
 /** A licence's active devices. */
 const activeDevices = (licenseId) => Activation.countDocuments({ license: licenseId, releasedAt: null });
 
+/**
+ * Emails a licence's keys to its buyer, with the app's own template. It never throws: the keys
+ * exist even when the email can't go out. Returns whether it was sent.
+ */
+async function emailKeys(email, keys, orderId) {
+  if (!resend || !email || !keys.length) return false;
+  try {
+    const html = await ejs.renderFile(
+      path.join(__dirname, '..', 'views', 'emails', 'license-key.ejs'),
+      { keys, orderId: orderId || null }
+    );
+    const { error } = await resend.emails.send({
+      from: 'MEJV Player <licencias@email.mejv.pro>',
+      to: email,
+      replyTo: process.env.GMAIL || undefined,
+      subject: keys.length === 1 ? 'Tu clave de MEJV Player' : 'Tus claves de MEJV Player',
+      html,
+      text: `Tu clave de MEJV Player:\n${keys.join('\n')}\n\nActívala en Ajustes → MEJV Pro → Activar clave.\nFunciona en hasta 3 dispositivos.`
+    });
+    if (error) {
+      console.error('[License email]', error.message);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('[License email]', error.message);
+    return false;
+  }
+}
+
 // The key the app checks tokens with. It is public: no harm in serving it.
 router.get('/key', (req, res) => {
   const key = license.publicKeyBase64();
@@ -170,18 +200,7 @@ router.post('/restore', restoreLimiter, async (req, res) => {
 
   try {
     const found = await License.findOne({ email, orderId, revokedAt: null });
-    if (found) {
-      const key = license.prettyKey(found.key);
-      const html = await ejs.renderFile(path.join(__dirname, '..', 'views', 'emails', 'license-key.ejs'), { key });
-      await resend.emails.send({
-        from: 'MEJV Player <licencias@email.mejv.pro>',
-        to: email,
-        replyTo: process.env.GMAIL || undefined,
-        subject: 'Tu clave de MEJV Player',
-        html,
-        text: `Tu clave de MEJV Player: ${key}\n\nActívala en Ajustes → MEJV Pro → Activar clave.\nFunciona en hasta 3 dispositivos.`
-      });
-    }
+    if (found) await emailKeys(email, [license.prettyKey(found.key)], found.orderId);
     // The same answer either way: this doesn't tell anyone which emails have bought something.
     res.json({ status: true, data: { message: 'Si el pedido existe, la clave se envió al email de la compra.' } });
   } catch (error) {
@@ -201,21 +220,24 @@ router.post('/admin/create', async (req, res) => {
 
   const { email, orderId, provider, count, maxDevices, note } = req.body || {};
   const many = Math.min(Math.max(1, Number(count) || 1), 20);
+  const buyer = email ? String(email).toLowerCase().trim() : null;
+  const order = orderId ? String(orderId).trim() : null;
 
   try {
     const made = [];
     for (let i = 0; i < many; i++) {
       const doc = await License.create({
         key: license.normalizeKey(license.newKey()),
-        email: email ? String(email).toLowerCase().trim() : undefined,
-        orderId: orderId ? String(orderId).trim() : undefined,
+        email: buyer || undefined,
+        orderId: order || undefined,
         provider: provider ? String(provider).trim() : undefined,
         maxDevices: Math.max(1, Number(maxDevices) || license.maxDevices()),
         note: note ? String(note).trim() : undefined
       });
       made.push(license.prettyKey(doc.key));
     }
-    res.json({ status: true, data: { keys: made } });
+    const emailed = await emailKeys(buyer, made, order);
+    res.json({ status: true, data: { keys: made, emailed } });
   } catch (error) {
     console.error('[License admin create]', error.message);
     fail(res, 500, 'No se pudieron crear las claves.');

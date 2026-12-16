@@ -39,9 +39,16 @@
           </tr>
           <tr>
             <td style="padding:18px 28px 4px;">
-              <div style="padding:16px 14px;background:#05070C;border:1px dashed #2B3A4A;border-radius:12px;text-align:center;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:15px;line-height:1.6;letter-spacing:1px;color:#D7FF7A;word-break:break-all;">
-                <%= key %>
+              <% keys.forEach(function (k) { %>
+              <div style="padding:16px 14px;margin-bottom:8px;background:#05070C;border:1px dashed #2B3A4A;border-radius:12px;text-align:center;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:15px;line-height:1.6;letter-spacing:1px;color:#D7FF7A;word-break:break-all;">
+                <%= k %>
               </div>
+              <% }) %>
+              <% if (orderId) { %>
+              <p style="margin:8px 0 0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#778699;text-align:center;">
+                Pedido: <span style="color:#9AA8BA;"><%= orderId %></span>
+              </p>
+              <% } %>
             </td>
           </tr>
           <tr>
