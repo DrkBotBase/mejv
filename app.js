@@ -492,7 +492,7 @@ app.post('/contacto', contactLimiter, async (req, res) => {
 
   try {
     const { error } = await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: 'MEJV <contacto@email.mejv.pro>',
       to: gmail,
       subject: `Nueva solicitud de contacto: ${data.nombre}`,
       html: `

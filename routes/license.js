@@ -1,4 +1,6 @@
 const express = require('express');
+const path = require('path');
+const ejs = require('ejs');
 const { Resend } = require('resend');
 const router = express.Router();
 
@@ -169,11 +171,15 @@ router.post('/restore', restoreLimiter, async (req, res) => {
   try {
     const found = await License.findOne({ email, orderId, revokedAt: null });
     if (found) {
+      const key = license.prettyKey(found.key);
+      const html = await ejs.renderFile(path.join(__dirname, '..', 'views', 'emails', 'license-key.ejs'), { key });
       await resend.emails.send({
-        from: 'onboarding@resend.dev',
+        from: 'MEJV Player <licencias@email.mejv.pro>',
         to: email,
+        replyTo: process.env.GMAIL || undefined,
         subject: 'Tu clave de MEJV Player',
-        text: `Esta es tu clave de MEJV Player: ${license.prettyKey(found.key)}\n\nActívala en Ajustes → MEJV Pro → Activar clave.`
+        html,
+        text: `Tu clave de MEJV Player: ${key}\n\nActívala en Ajustes → MEJV Pro → Activar clave.\nFunciona en hasta 3 dispositivos.`
       });
     }
     // The same answer either way: this doesn't tell anyone which emails have bought something.
