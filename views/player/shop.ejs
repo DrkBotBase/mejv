@@ -188,6 +188,53 @@
       font-size: 0.72rem;
     }
 
+    .error {
+      position: relative;
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 90, 90, 0.1);
+      border: 1px solid rgba(255, 90, 90, 0.25);
+      color: #FFB4B4;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .pay-form {
+      position: relative;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+    .pay-title {
+      margin: 0;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      font-size: 0.8rem; font-weight: 600; color: var(--text);
+    }
+    .pay-title span { color: var(--lime-soft); font-family: var(--font-display); font-size: 1.1rem; }
+    .pay-input {
+      width: 100%; min-height: 46px; padding: 0 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font: inherit; font-size: 0.85rem;
+    }
+    .pay-input::placeholder { color: var(--muted); }
+    .pay-input:focus { outline: 2px solid var(--lime-soft); outline-offset: 2px; }
+    .pay-form .cta { margin-top: 4px; }
+    .pay-form .note { margin: 0; }
+    button.cta { border: 0; cursor: pointer; font-family: inherit; }
+    .cta-alt {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+    }
+    .cta-alt:hover { background: rgba(255, 255, 255, 0.08); box-shadow: none; }
+
     .alt {
       position: relative;
       margin-top: 24px;
@@ -237,17 +284,27 @@
         Hasta 3 dispositivos con la misma clave
       </p>
 
-      <a
-        class="cta"
-        href="https://ko-fi.com/s/39ea93d245"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Continuar en Ko-fi para comprar MEJV Player (se abre en una pestaña nueva)"
-      >
-        Continuar en Ko-fi
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <p class="note">Se abrirá Ko-fi. La clave llega al email de la compra.</p>
+      <% if (error) { %>
+      <p class="error"><%= error %></p>
+      <% } %>
+
+      <form class="pay-form" method="POST" action="/api/shop/firux">
+        <p class="pay-title">Colombia · Bre-B <span>20.000 COP</span></p>
+        <input class="pay-input" type="email" name="email" required maxlength="200" placeholder="Tu email (ahí llega la clave)" autocomplete="email" inputmode="email">
+        <button class="cta" type="submit">
+          Pagar con Bre-B
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p class="note">Pago con Firux. La clave llega al email que escribas.</p>
+      </form>
+
+      <div class="alt">
+        <p class="alt-title">Fuera de Colombia</p>
+        <p class="alt-text">
+          Paga en <a href="https://ko-fi.com/s/39ea93d245" target="_blank" rel="noopener noreferrer">Ko-fi</a>;
+          la clave llega al email de la compra.
+        </p>
+      </div>
 
       <div class="alt">
         <p class="alt-title">¿Prefieres transferencia?</p>

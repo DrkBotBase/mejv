@@ -1,15 +1,12 @@
 const express = require('express');
-const path = require('path');
-const ejs = require('ejs');
-const { Resend } = require('resend');
 const router = express.Router();
 
 const { Trial, License, Activation } = require('../models/license');
 const license = require('../services/license');
+const { emailKeys, canEmail } = require('../services/license-email');
 const { licenseLimiter, restoreLimiter } = require('../utils/limiters');
 
 const DAY_MS = license.DAY_MS;
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 const fail = (res, code, error) => res.status(code).json({ status: false, error });
 
@@ -18,36 +15,6 @@ const nextExpiry = () => new Date(Date.now() + license.tokenDays() * DAY_MS);
 
 /** A licence's active devices. */
 const activeDevices = (licenseId) => Activation.countDocuments({ license: licenseId, releasedAt: null });
-
-/**
- * Emails a licence's keys to its buyer, with the app's own template. It never throws: the keys
- * exist even when the email can't go out. Returns whether it was sent.
- */
-async function emailKeys(email, keys, orderId) {
-  if (!resend || !email || !keys.length) return false;
-  try {
-    const html = await ejs.renderFile(
-      path.join(__dirname, '..', 'views', 'emails', 'license-key.ejs'),
-      { keys, orderId: orderId || null }
-    );
-    const { error } = await resend.emails.send({
-      from: 'MEJV Player <licencias@email.mejv.pro>',
-      to: email,
-      replyTo: process.env.GMAIL || undefined,
-      subject: keys.length === 1 ? 'Tu clave de MEJV Player' : 'Tus claves de MEJV Player',
-      html,
-      text: `Tu clave de MEJV Player:\n${keys.join('\n')}\n\nActívala en Ajustes → MEJV Pro → Activar clave.\nFunciona en hasta 3 dispositivos.`
-    });
-    if (error) {
-      console.error('[License email]', error.message);
-      return false;
-    }
-    return true;
-  } catch (error) {
-    console.error('[License email]', error.message);
-    return false;
-  }
-}
 
 // The key the app checks tokens with. It is public: no harm in serving it.
 router.get('/key', (req, res) => {
@@ -196,7 +163,7 @@ router.post('/restore', restoreLimiter, async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const orderId = String(req.body?.orderId || '').trim();
   if (!email || !orderId) return fail(res, 400, 'Faltan el email y el pedido.');
-  if (!resend) return fail(res, 503, 'El correo no está configurado.');
+  if (!canEmail) return fail(res, 503, 'El correo no está configurado.');
 
   try {
     const found = await License.findOne({ email, orderId, revokedAt: null });

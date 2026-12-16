@@ -42,7 +42,7 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'x-client-secret']
 }));
 
-app.use(express.json({ limit: '20kb' }));
+app.use(express.json({ limit: '20kb', verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({ extended: true, limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -559,7 +559,7 @@ app.get('/player', (req, res) => {
   res.render('player/index');
 });
 app.get('/shop', (req, res) => {
-  res.render('player/shop');
+  res.render('player/shop', { error: typeof req.query.error === 'string' ? req.query.error.slice(0, 200) : null });
 });
 app.get('/exito', (req, res) => {
   res.render('player/exito');
@@ -567,6 +567,7 @@ app.get('/exito', (req, res) => {
 
 // Api
 const apiRoutes = require('./routes/api');
+app.use('/api/shop', require('./routes/shop'));
 app.use('/api/license', require('./routes/license'));
 app.use('/api', apiRoutes);
 
