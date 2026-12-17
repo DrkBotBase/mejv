@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MEJV Player Shop — Licencia completa</title>
-  <meta name="description" content="Compra la licencia completa de MEJV Player: pago único, hasta 3 dispositivos. Reproductor de audio y video para Android y Android TV." />
+  <meta name="description" content="Compra la licencia completa de MEJV Player: 20.000 COP en Colombia o 7 USD fuera, pago único, hasta 3 dispositivos. Reproductor de audio y video para Android y Android TV." />
   <meta name="theme-color" content="#05070C" />
   <link rel="icon" href="https://mejv.pro/player/assets/icon.svg" type="image/svg+xml" />
   <link rel="icon" href="https://mejv.pro/player/assets/favicon-32.png" sizes="32x32" type="image/png" />
@@ -275,6 +275,10 @@
       <h1>MEJV Player</h1>
       <p class="sub">Licencia completa para Android y Android TV</p>
 
+      <div class="price">
+        20.000 <span class="cur">COP</span>
+        <span class="once">pago único</span>
+      </div>
       <p class="devices">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         Hasta 3 dispositivos con la misma clave
@@ -285,7 +289,7 @@
       <% } %>
 
       <form class="pay-form" method="POST" action="/api/shop/firux">
-        <p class="pay-title">Colombia · Bre-B</p>
+        <p class="pay-title">Colombia · Bre-B <span>20.000 COP</span></p>
         <input class="pay-input" type="email" name="email" required maxlength="200" placeholder="Tu email (ahí llega la clave)" autocomplete="email" inputmode="email">
         <button class="cta" type="submit">
           Pagar con Bre-B
@@ -295,7 +299,7 @@
       </form>
 
       <div class="alt">
-        <p class="alt-title">Fuera de Colombia</p>
+        <p class="alt-title">Fuera de Colombia · 7 USD</p>
         <p class="alt-text">
           Paga con
           <a href="https://paypal.me/DrkBot/7" target="_blank" rel="noopener noreferrer">PayPal</a>.
