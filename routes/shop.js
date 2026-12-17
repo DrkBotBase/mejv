@@ -122,7 +122,9 @@ router.post('/firux/webhook', async (req, res) => {
       doc = await License.create({
         key: license.normalizeKey(license.newKey()),
         email: claimed.email,
-        orderId: data.charge_id || claimed.externalId,
+        // The reference the buyer sees ("MEJV-…"), not the gateway's internal id: it is what
+        // "Restore purchase" asks for. The charge id stays in the order.
+        orderId: claimed.reference,
         provider: 'firux',
         maxDevices: license.maxDevices(),
         note: 'Firux checkout'
@@ -130,7 +132,7 @@ router.post('/firux/webhook', async (req, res) => {
       await Order.updateOne({ _id: claimed._id }, { $set: { licenseId: doc._id } });
     }
 
-    const emailed = await emailKeys(claimed.email, [license.prettyKey(doc.key)], data.charge_id || claimed.externalId);
+    const emailed = await emailKeys(claimed.email, [license.prettyKey(doc.key)], claimed.reference);
     await Order.updateOne(
       { _id: claimed._id },
       { $set: { status: 'PAID', paidAt: new Date(), emailed } }
