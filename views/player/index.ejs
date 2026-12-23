@@ -797,9 +797,22 @@
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* ============ Nieve de Navidad ============ */
+    .snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    html.no-snow .snow-canvas { display: none; }
+    .snow-toggle { padding: 0; background: transparent; cursor: pointer; font: inherit; }
+    .snow-toggle svg {
+      width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+      transition: transform 0.45s var(--ease);
+    }
+    .snow-toggle:hover svg { transform: rotate(45deg); }
+    .snow-toggle[aria-pressed="true"] { color: #fff; border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
+    .snow-toggle[aria-pressed="true"] svg { filter: drop-shadow(0 0 7px rgba(190, 230, 255, 0.65)); }
   </style>
 </head>
 <body>
+  <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- ================= Header ================= -->
@@ -820,6 +833,12 @@
         </div>
 
         <div class="nav-actions">
+          <button class="icon-link snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Quitar la nieve" title="Nieve">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11"/>
+              <path d="M12 6 9.6 3.6M12 6l2.4-2.4M12 18l-2.4 2.4M12 18l2.4 2.4M6.2 8.9 2.8 8.3M6.2 15.1l-3.4.6M17.8 8.9l3.4-.6M17.8 15.1l3.4.6"/>
+            </svg>
+          </button>
           <a class="icon-link" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer" aria-label="Ver el repositorio en GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
@@ -1529,6 +1548,165 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         revealItems.forEach(function (el) { observer.observe(el); });
       }
+
+      // ---- Snow (Christmas): falling flakes and a little settling on the big text ----
+      (function snow() {
+        var canvas = document.getElementById('snow');
+        var toggle = document.getElementById('snowToggle');
+        if (!canvas || !toggle) return;
+        var ctx = canvas.getContext('2d');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var on = (localStorage.getItem('mejv:snow') || 'on') !== 'off' && !reduce.matches;
+        var flakes = [];
+        var shelves = [];
+        var lines = [];
+        var depth = {};
+        var running = false, last = 0, w = 0, h = 0, dpr = 1, measuredAt = 0, resizeTimer = 0;
+        var SHELF = '.hero h1, .section-head h2, .price-amount .num, .final h2';
+
+        function flake(anywhere) {
+          return {
+            x: Math.random() * w,
+            y: anywhere ? Math.random() * h : -8,
+            r: 0.6 + Math.random() * 1.9,
+            v: 14 + Math.random() * 34,
+            drift: 6 + Math.random() * 16,
+            phase: Math.random() * Math.PI * 2,
+            sway: 0.5 + Math.random() * 1.3
+          };
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = canvas.clientWidth;
+          h = canvas.clientHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          flakes = [];
+          var count = Math.max(30, Math.min(130, Math.round(w / 12)));
+          for (var i = 0; i < count; i++) flakes.push(flake(true));
+          depth = {};
+          measureLines();
+        }
+
+        // Each line of text, relative to its element: a heading that wraps has snow on every line.
+        function measureLines() {
+          lines = [];
+          var range = document.createRange();
+          shelves.forEach(function (el) {
+            var box = el.closest('.reveal');
+            if (box && !box.classList.contains('in')) { lines.push([]); return; }
+            var base = el.getBoundingClientRect();
+            range.selectNodeContents(el);
+            lines.push(Array.prototype.slice.call(range.getClientRects())
+              .filter(function (r) { return r.width > 30 && r.height > 6; })
+              .map(function (r) { return { left: r.left - base.left, top: r.top - base.top, width: r.width }; }));
+          });
+          measuredAt = performance.now();
+        }
+
+        function drawCap(x, y, width, height, seed) {
+          if (height < 0.6 || width < 20) return;
+          var steps = Math.max(5, Math.round(width / 26));
+          ctx.beginPath();
+          ctx.moveTo(x, y + 2);
+          for (var s = 0; s <= steps; s++) {
+            var px = x + (width * s / steps);
+            var py = y - height * (0.5 + 0.5 * Math.abs(Math.sin(s * 1.9 + seed)));
+            ctx.lineTo(px, py);
+          }
+          ctx.lineTo(x + width, y + 2);
+          ctx.closePath();
+          var fill = ctx.createLinearGradient(0, y - height, 0, y + 2);
+          fill.addColorStop(0, 'rgba(255,255,255,0.98)');
+          fill.addColorStop(1, 'rgba(226,240,255,0.78)');
+          ctx.fillStyle = fill;
+          ctx.shadowColor = 'rgba(205,232,255,0.6)';
+          ctx.shadowBlur = 9;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        function draw(dt, ts) {
+          ctx.clearRect(0, 0, w, h);
+          if (ts - measuredAt > 220) measureLines();
+
+          var boxes = [];
+          shelves.forEach(function (el, i) {
+            var base = el.getBoundingClientRect();
+            if (base.bottom < -30 || base.top > h + 30) return;
+            (lines[i] || []).forEach(function (line, j) {
+              var box = { left: line.left + base.left, top: line.top + base.top, width: line.width, key: i + ':' + j };
+              boxes.push(box);
+              var d = Math.min(13, (depth[box.key] || 0) + dt * 1.8);
+              depth[box.key] = d;
+              drawCap(box.left, box.top, box.width, d, i * 3 + j);
+            });
+          });
+
+          flakes.forEach(function (f, n) {
+            f.y += f.v * dt;
+            f.phase += f.sway * dt;
+            f.x += Math.sin(f.phase) * f.drift * dt;
+            boxes.forEach(function (b) {
+              if (f.y > b.top - 2 && f.y < b.top + 2 && f.x > b.left && f.x < b.left + b.width) {
+                depth[b.key] = Math.min(13, (depth[b.key] || 0) + 0.12);
+              }
+            });
+            if (f.y > h + 10 || f.x < -14 || f.x > w + 14) { flakes[n] = flake(false); return; }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r / 4).toFixed(3) + ')';
+            ctx.fill();
+          });
+        }
+
+        function tick(ts) {
+          if (!running) return;
+          var dt = Math.min(0.05, (ts - last) / 1000);
+          last = ts;
+          draw(dt, ts);
+          requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (running) return;
+          running = true;
+          last = performance.now();
+          requestAnimationFrame(tick);
+        }
+
+        function stop() {
+          running = false;
+          ctx.clearRect(0, 0, w, h);
+          depth = {};
+        }
+
+        function apply(value) {
+          on = value;
+          document.documentElement.classList.toggle('no-snow', !on);
+          toggle.setAttribute('aria-pressed', String(on));
+          toggle.setAttribute('aria-label', on ? 'Quitar la nieve' : 'Poner la nieve');
+          localStorage.setItem('mejv:snow', on ? 'on' : 'off');
+          if (on) start(); else stop();
+        }
+
+        toggle.addEventListener('click', function () { apply(!on); });
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 180);
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) running = false;
+          else if (on) start();
+        });
+
+        shelves = Array.prototype.slice.call(document.querySelectorAll(SHELF));
+        resize();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureLines);
+        apply(on);
+      })();
     })();
   </script>
 </body>
