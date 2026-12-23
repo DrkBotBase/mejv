@@ -1549,7 +1549,7 @@
         revealItems.forEach(function (el) { observer.observe(el); });
       }
 
-      // ---- Snow (Christmas): falling flakes and a little settling on the big text ----
+      // ---- Snow (Christmas): flakes, snow on the big text and the floor, and the pointer moves it ----
       (function snow() {
         var canvas = document.getElementById('snow');
         var toggle = document.getElementById('snowToggle');
@@ -1557,11 +1557,10 @@
         var ctx = canvas.getContext('2d');
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         var on = (localStorage.getItem('mejv:snow') || 'on') !== 'off' && !reduce.matches;
-        var flakes = [];
-        var shelves = [];
-        var lines = [];
-        var depth = {};
+        var flakes = [], shelves = [], lines = [], caps = {}, balls = [], floor = null;
         var running = false, last = 0, w = 0, h = 0, dpr = 1, measuredAt = 0, resizeTimer = 0;
+        var pointer = { x: -999, y: -999, px: -999 };
+        var STEP = 6, MAX_CAP = 10, MAX_FLOOR = 16;
         var SHELF = '.hero h1, .section-head h2, .price-amount .num, .final h2';
 
         function flake(anywhere) {
@@ -1586,7 +1585,9 @@
           flakes = [];
           var count = Math.max(30, Math.min(130, Math.round(w / 12)));
           for (var i = 0; i < count; i++) flakes.push(flake(true));
-          depth = {};
+          floor = new Float32Array(Math.ceil(w / STEP) + 1);
+          caps = {};
+          balls = [];
           measureLines();
         }
 
@@ -1606,21 +1607,39 @@
           measuredAt = performance.now();
         }
 
-        function drawCap(x, y, width, height, seed) {
-          if (height < 0.6 || width < 20) return;
-          var steps = Math.max(5, Math.round(width / 26));
+        function capFor(key, width) {
+          var n = Math.max(2, Math.ceil(width / STEP) + 1);
+          var c = caps[key];
+          if (!c || Math.abs(c.width - width) > 2 || c.heights.length !== n) {
+            c = caps[key] = { width: width, heights: new Float32Array(n) };
+          }
+          return c;
+        }
+
+        function addCap(key, width, x, amount) {
+          var c = capFor(key, width);
+          var at = Math.round(x / STEP);
+          for (var k = Math.max(0, at - 2); k <= Math.min(c.heights.length - 1, at + 2); k++) {
+            c.heights[k] = Math.min(MAX_CAP, c.heights[k] + amount * (1 - Math.abs(k - at) / 3));
+          }
+        }
+
+        function drawCap(x, y, c, seed) {
+          var hs = c.heights, n = hs.length, any = false;
+          for (var i = 0; i < n; i++) if (hs[i] > 0.15) { any = true; break; }
+          if (!any) return;
           ctx.beginPath();
           ctx.moveTo(x, y + 2);
-          for (var s = 0; s <= steps; s++) {
-            var px = x + (width * s / steps);
-            var py = y - height * (0.5 + 0.5 * Math.abs(Math.sin(s * 1.9 + seed)));
+          for (var i = 0; i < n; i++) {
+            var px = x + i * STEP;
+            var py = y - hs[i] * (0.65 + 0.35 * Math.abs(Math.sin(i * 0.7 + seed)));
             ctx.lineTo(px, py);
           }
-          ctx.lineTo(x + width, y + 2);
+          ctx.lineTo(x + c.width, y + 2);
           ctx.closePath();
-          var fill = ctx.createLinearGradient(0, y - height, 0, y + 2);
+          var fill = ctx.createLinearGradient(0, y - MAX_CAP, 0, y + 2);
           fill.addColorStop(0, 'rgba(255,255,255,0.98)');
-          fill.addColorStop(1, 'rgba(226,240,255,0.78)');
+          fill.addColorStop(1, 'rgba(226,240,255,0.8)');
           ctx.fillStyle = fill;
           ctx.shadowColor = 'rgba(205,232,255,0.6)';
           ctx.shadowBlur = 9;
@@ -1628,33 +1647,128 @@
           ctx.shadowBlur = 0;
         }
 
+        function drawFloor() {
+          if (!floor) return;
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (var i = 0; i < floor.length; i++) ctx.lineTo(i * STEP, h - floor[i]);
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          var fill = ctx.createLinearGradient(0, h - MAX_FLOOR, 0, h);
+          fill.addColorStop(0, 'rgba(255,255,255,0.95)');
+          fill.addColorStop(1, 'rgba(220,236,255,0.75)');
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+
+        function spawnBall(x, y, amount) {
+          if (balls.length > 45) return;
+          balls.push({
+            x: x, y: y,
+            vx: (Math.random() - 0.5) * 70,
+            vy: -25 - Math.random() * 45,
+            r: Math.min(3.4, 1.2 + amount),
+            life: 1.6 + Math.random() * 0.9
+          });
+        }
+
+        // The pointer takes snow from where it passes, and that snow falls as little balls.
+        function disturb(x, y) {
+          var moved = Math.abs(x - pointer.px);
+          pointer.px = x;
+          if (moved < 2) return;
+
+          shelves.forEach(function (el, i) {
+            var base = el.getBoundingClientRect();
+            if (base.bottom < 0 || base.top > h) return;
+            (lines[i] || []).forEach(function (line, j) {
+              var top = base.top + line.top, left = base.left + line.left;
+              if (y < top - 24 || y > top + 18 || x < left - 12 || x > left + line.width + 12) return;
+              var c = capFor(i + ':' + j, line.width);
+              var from = Math.max(0, Math.round((x - left - 26) / STEP));
+              var to = Math.min(c.heights.length - 1, Math.round((x - left + 26) / STEP));
+              var took = 0;
+              for (var k = from; k <= to; k++) {
+                var take = Math.min(c.heights[k], 0.45);
+                c.heights[k] -= take;
+                took += take;
+              }
+              if (took > 0.4) spawnBall(x, top, took);
+            });
+          });
+
+          if (floor && y > h - 34) {
+            var at = Math.round(x / STEP), took = 0;
+            for (var k = Math.max(0, at - 5); k <= Math.min(floor.length - 1, at + 5); k++) {
+              var take = Math.min(floor[k], 0.5);
+              floor[k] -= take;
+              took += take;
+            }
+            if (took > 0.3) spawnBall(x, h - 4, took);
+          }
+        }
+
         function draw(dt, ts) {
           ctx.clearRect(0, 0, w, h);
           if (ts - measuredAt > 220) measureLines();
 
-          var boxes = [];
+          drawFloor();
+
           shelves.forEach(function (el, i) {
             var base = el.getBoundingClientRect();
             if (base.bottom < -30 || base.top > h + 30) return;
             (lines[i] || []).forEach(function (line, j) {
-              var box = { left: line.left + base.left, top: line.top + base.top, width: line.width, key: i + ':' + j };
-              boxes.push(box);
-              var d = Math.min(13, (depth[box.key] || 0) + dt * 1.8);
-              depth[box.key] = d;
-              drawCap(box.left, box.top, box.width, d, i * 3 + j);
+              var key = i + ':' + j;
+              var c = capFor(key, line.width);
+              var grow = Math.floor(Math.random() * c.heights.length);
+              c.heights[grow] = Math.min(MAX_CAP, c.heights[grow] + dt * 1.5);
+              drawCap(base.left + line.left, base.top + line.top, c, i * 3 + j);
             });
           });
+
+          for (var b = balls.length - 1; b >= 0; b--) {
+            var ball = balls[b];
+            ball.vy += 520 * dt;
+            ball.x += ball.vx * dt;
+            ball.y += ball.vy * dt;
+            ball.life -= dt;
+            var at = Math.round(ball.x / STEP);
+            var ground = h - (floor && at >= 0 && at < floor.length ? floor[at] : 0);
+            if (ball.y > ground - ball.r) {
+              if (floor && at >= 0 && at < floor.length) floor[at] = Math.min(MAX_FLOOR, floor[at] + ball.r * 0.9);
+              balls.splice(b, 1);
+              continue;
+            }
+            if (ball.life <= 0) { balls.splice(b, 1); continue; }
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.fill();
+          }
 
           flakes.forEach(function (f, n) {
             f.y += f.v * dt;
             f.phase += f.sway * dt;
             f.x += Math.sin(f.phase) * f.drift * dt;
-            boxes.forEach(function (b) {
-              if (f.y > b.top - 2 && f.y < b.top + 2 && f.x > b.left && f.x < b.left + b.width) {
-                depth[b.key] = Math.min(13, (depth[b.key] || 0) + 0.12);
-              }
+
+            shelves.forEach(function (el, i) {
+              var base = el.getBoundingClientRect();
+              (lines[i] || []).forEach(function (line, j) {
+                var top = base.top + line.top, left = base.left + line.left;
+                if (f.y > top - 2 && f.y < top + 2 && f.x > left && f.x < left + line.width) {
+                  addCap(i + ':' + j, line.width, f.x - left, 0.14);
+                }
+              });
             });
-            if (f.y > h + 10 || f.x < -14 || f.x > w + 14) { flakes[n] = flake(false); return; }
+
+            if (f.y > h + 10 || f.x < -14 || f.x > w + 14) {
+              if (f.y > h && floor) {
+                var at = Math.round(f.x / STEP);
+                if (at >= 0 && at < floor.length) floor[at] = Math.min(MAX_FLOOR, floor[at] + 0.18);
+              }
+              flakes[n] = flake(false);
+              return;
+            }
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r / 4).toFixed(3) + ')';
@@ -1680,7 +1794,7 @@
         function stop() {
           running = false;
           ctx.clearRect(0, 0, w, h);
-          depth = {};
+          balls = [];
         }
 
         function apply(value) {
@@ -1693,6 +1807,7 @@
         }
 
         toggle.addEventListener('click', function () { apply(!on); });
+        window.addEventListener('pointermove', function (e) { pointer.x = e.clientX; pointer.y = e.clientY; disturb(e.clientX, e.clientY); }, { passive: true });
         window.addEventListener('resize', function () {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(resize, 180);
