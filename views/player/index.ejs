@@ -798,21 +798,70 @@
       .reveal { opacity: 1; transform: none; }
     }
 
-    /* ============ Nieve de Navidad ============ */
-    .snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-    html.no-snow .snow-canvas { display: none; }
-    .snow-toggle { padding: 0; background: transparent; cursor: pointer; font: inherit; }
-    .snow-toggle svg {
-      width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
-      transition: transform 0.45s var(--ease);
+    /* ============ Navidad en el hero ============ */
+    .hero > .snow-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 3;
+      transition: opacity 0.5s var(--ease);
     }
-    .snow-toggle:hover svg { transform: rotate(45deg); }
-    .snow-toggle[aria-pressed="true"] { color: #fff; border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
-    .snow-toggle[aria-pressed="true"] svg { filter: drop-shadow(0 0 7px rgba(190, 230, 255, 0.65)); }
+    html.no-snow .hero > .snow-canvas { opacity: 0; }
+    .hero > .container { position: relative; z-index: 2; }
+    .xmas-hang {
+      position: absolute; z-index: 5;
+      top: 72px; right: calc(max(20px, (100vw - 1180px) / 2) + 28px);
+      width: 0; height: 0;
+    }
+    .xmas-cord {
+      position: absolute; left: 0; top: 0;
+      width: 1px; height: 1px; overflow: visible; pointer-events: none;
+    }
+    .xmas-cord path { fill: none; stroke: rgba(232, 240, 255, 0.28); stroke-width: 1; }
+    .xmas-tree {
+      position: absolute; left: -22px; top: 0;
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 52px; padding: 0; border: 0; border-radius: 10px;
+      background: transparent; color: #fff; font: inherit;
+      cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+      transform-origin: 50% 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .xmas-tree:active, .xmas-tree.is-pulling { cursor: grabbing; }
+    .xmas-tree:focus-visible { outline: 2px solid rgba(232, 240, 255, 0.78); outline-offset: 2px; }
+    .xmas-glow {
+      position: absolute; inset: -8px -12px 0; border-radius: 999px; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(130, 205, 255, 0.3), transparent);
+      transition: opacity 0.5s var(--ease);
+    }
+    .xmas-tree[aria-checked="false"] .xmas-glow { opacity: 0; }
+    .xmas-tree svg {
+      display: block; width: 30px; height: 30px; overflow: visible;
+      color: #dcefff;
+      transition: transform 0.5s var(--ease), opacity 0.5s var(--ease), filter 0.5s var(--ease);
+      filter: drop-shadow(0 0 4px rgba(190, 230, 255, 0.65)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+    }
+    .xmas-tree:hover svg { transform: rotate(18deg); }
+    .xmas-tree[aria-checked="false"] svg {
+      opacity: 0.34;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .xmas-flake-line {
+      fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .xmas-flake-branch { stroke-width: 2; }
+    .xmas-flake-tip, .xmas-flake-core { fill: currentColor; }
+    @media (min-width: 640px) {
+      .xmas-tree { left: -28px; width: 56px; height: 66px; }
+      .xmas-tree svg { width: 42px; height: 42px; }
+    }
+    @media (max-width: 860px) {
+      .xmas-hang { top: 64px; }
+    }
+    @media (max-width: 640px) {
+      .xmas-hang { right: 38px; }
+    }
   </style>
 </head>
 <body>
-  <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- ================= Header ================= -->
@@ -833,12 +882,6 @@
         </div>
 
         <div class="nav-actions">
-          <button class="icon-link snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Quitar la nieve" title="Nieve">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11"/>
-              <path d="M12 6 9.6 3.6M12 6l2.4-2.4M12 18l-2.4 2.4M12 18l2.4 2.4M6.2 8.9 2.8 8.3M6.2 15.1l-3.4.6M17.8 8.9l3.4-.6M17.8 15.1l3.4.6"/>
-            </svg>
-          </button>
           <a class="icon-link" href="https://github.com/DrkBotBase/mejv_player" target="_blank" rel="noopener noreferrer" aria-label="Ver el repositorio en GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
@@ -868,6 +911,29 @@
   <main id="main">
     <!-- ================= Hero ================= -->
     <section class="hero" id="inicio">
+      <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
+      <div class="xmas-hang" id="xmasHang">
+        <svg id="xmasCord" class="xmas-cord" width="1" height="1" aria-hidden="true"><path d="M0 0"/></svg>
+        <button class="xmas-tree" id="snowToggle" type="button" role="switch" aria-checked="true" aria-label="Apagar las luces y la nieve" title="Apagar las luces y la nieve">
+          <span class="xmas-glow" aria-hidden="true"></span>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <g id="xmasFlakeArm">
+                <path class="xmas-flake-line" d="M24 24V4.5"/>
+                <path class="xmas-flake-line xmas-flake-branch" d="M24 12.5L19.67 10M24 12.5l4.33-2.5M24 18.5L21.23 16.9M24 18.5l2.77-1.6"/>
+                <circle class="xmas-flake-tip" cx="24" cy="4.5" r="1.7"/>
+              </g>
+            </defs>
+            <use href="#xmasFlakeArm"/>
+            <use href="#xmasFlakeArm" transform="rotate(60 24 24)"/>
+            <use href="#xmasFlakeArm" transform="rotate(120 24 24)"/>
+            <use href="#xmasFlakeArm" transform="rotate(180 24 24)"/>
+            <use href="#xmasFlakeArm" transform="rotate(240 24 24)"/>
+            <use href="#xmasFlakeArm" transform="rotate(300 24 24)"/>
+            <circle class="xmas-flake-core" cx="24" cy="24" r="2.8"/>
+          </svg>
+        </button>
+      </div>
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
@@ -1549,278 +1615,1083 @@
         revealItems.forEach(function (el) { observer.observe(el); });
       }
 
-      // ---- Snow (Christmas): flakes, snow on the big text and the floor, and the pointer moves it ----
-      (function snow() {
+      // ---- Christmas hero: garland lights, snow, and the hanging tree switch ----
+      (function christmasHero() {
         var canvas = document.getElementById('snow');
+        var hero = document.querySelector('.hero');
         var toggle = document.getElementById('snowToggle');
-        if (!canvas || !toggle) return;
-        var ctx = canvas.getContext('2d');
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var on = (localStorage.getItem('mejv:snow') || 'on') !== 'off' && !reduce.matches;
-        var flakes = [], shelves = [], lines = [], caps = {}, balls = [], floor = null;
-        var running = false, last = 0, w = 0, h = 0, dpr = 1, measuredAt = 0, resizeTimer = 0;
-        var pointer = { x: -999, y: -999, px: -999 };
-        var STEP = 6, MAX_CAP = 10, MAX_FLOOR = 16;
-        var SHELF = '.hero h1, .section-head h2, .price-amount .num, .final h2';
+        var hang = document.getElementById('xmasHang');
+        var cord = document.getElementById('xmasCord');
+        if (!canvas || !hero || !toggle || !hang) return;
 
-        function flake(anywhere) {
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var TAU = Math.PI * 2;
+        var compactMQ = window.matchMedia('(max-width: 640px)');
+        var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var still = reduceMQ.matches;
+
+        function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+        function rand(min, max) { return min + Math.random() * (max - min); }
+        function hash(n, seed) {
+          var e = Math.sin((n + 57.3 * seed) * 127.1) * 43758.5453;
+          return e - Math.floor(e);
+        }
+        function noise(x, seed) {
+          var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+          return hash(i, seed) * (1 - u) + hash(i + 1, seed) * u;
+        }
+
+        var PAL = {
+          flare: '232, 240, 255',
+          snow: '#f1f5fc',
+          powder: '#f1f5fc',
+          shade: 'rgba(112, 140, 192, 0.115)',
+          contact: 'rgba(10, 16, 34, 0.13)',
+          wire: '#45454d',
+          socket: '#5c5c66',
+          lightRgb: ['255, 196, 112', '255, 92, 80', '255, 214, 150', '64, 200, 132']
+        };
+
+        /* ------------------------------------------------------------- prefs */
+        function readPref() {
+          try { return localStorage.getItem('mejv:snow'); } catch (e) { return null; }
+        }
+        function savePref(value) {
+          try { localStorage.setItem('mejv:snow', value); } catch (e) {}
+        }
+
+        var on = readPref() !== 'off';
+        var inView = true;
+        var raf = 0;
+        var running = false;
+        var stopTimer = 0;
+        var resizeTimer = 0;
+        var lastTs = 0;
+        var acc = 0;
+        var age = 0;
+
+        var w = 0, h = 0, dpr = 1;
+        var flakes = [];
+        var ledges = [];
+        var balls = [];
+        var powder = [];
+        var pointer = null;
+        var target = null;
+        var lights = null;
+
+        /* ------------------------------------------------------- glow sprites */
+        var glowSprites = PAL.lightRgb.map(function (rgb) {
+          var c = document.createElement('canvas');
+          c.width = c.height = 96;
+          var g = c.getContext('2d');
+          if (!g) return c;
+          var grad = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+          grad.addColorStop(0, 'rgba(' + rgb + ', 0.75)');
+          grad.addColorStop(0.16, 'rgba(' + rgb + ', 0.32)');
+          grad.addColorStop(0.45, 'rgba(' + rgb + ', 0.09)');
+          grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 96, 96);
+          return c;
+        });
+
+        /* ------------------------------------------------------------ ledges */
+        function makeLedge(kind, x, step, base, capFn) {
+          var n = base.length;
+          var cap = new Float32Array(n);
+          var lap = new Float32Array(n);
+          var top = Infinity, bottom = -Infinity;
+          for (var i = 0; i < n; i++) {
+            var v = capFn(i);
+            cap[i] = v.cap;
+            lap[i] = v.lap || 0;
+            if (base[i] < top) top = base[i];
+            if (base[i] > bottom) bottom = base[i];
+          }
           return {
-            x: Math.random() * w,
-            y: anywhere ? Math.random() * h : -8,
-            r: 0.6 + Math.random() * 1.9,
-            v: 14 + Math.random() * 34,
-            drift: 6 + Math.random() * 16,
-            phase: Math.random() * Math.PI * 2,
-            sway: 0.5 + Math.random() * 1.3
+            kind: kind, x: x, step: step, base: base, cap: cap, lap: lap,
+            height: new Float32Array(n), top: top, bottom: bottom
           };
         }
 
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = canvas.clientWidth;
-          h = canvas.clientHeight;
+        function buildFloor(height) {
+          var n = Math.ceil(w / 3) + 2;
+          var base = new Float32Array(n);
+          for (var i = 0; i < n; i++) base[i] = height;
+          return makeLedge('floor', 0, 3, base, function (i) {
+            var x = i * 3;
+            return { cap: 13 * (0.3 + 0.55 * noise(x / 210, 3) + 0.3 * noise(x / 60, 4)), lap: 0 };
+          });
+        }
+
+        function addTextRun(result, tops, start, end, originX, fontSize) {
+          var n = end - start;
+          var seg = new Float32Array(n);
+          for (var i = 0; i < n; i++) seg[i] = tops[start + i];
+          var capBase = Math.max(3.5, fontSize * 0.105);
+          result.push(makeLedge('text', originX + start, 1, seg, function (i) {
+            var edge = Math.min(i, n - 1 - i) + 0.4;
+            var slope = Math.abs(seg[Math.min(n - 1, i + 2)] - seg[Math.max(0, i - 2)]) / 4;
+            var shape = Math.sqrt(Math.min(1, edge / (1.3 * capBase))) / (1 + slope * slope * 1.4);
+            return {
+              cap: capBase * shape * (0.7 + 0.4 * noise((originX + start + i) / 19, 5)),
+              lap: 0
+            };
+          }));
+        }
+
+        function buildTextLedges(el) {
+          var canvasRect = canvas.getBoundingClientRect();
+          var cs = getComputedStyle(el);
+          var fontSize = parseFloat(cs.fontSize) || 48;
+          var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+          var chars = [];
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+          var range = document.createRange();
+          var node;
+          while ((node = walker.nextNode())) {
+            var text = node.textContent || '';
+            for (var i = 0; i < text.length; i++) {
+              if (!text[i].trim()) continue;
+              range.setStart(node, i);
+              range.setEnd(node, i + 1);
+              var rects = range.getClientRects();
+              if (!rects.length) continue;
+              var r = rects[0];
+              if (!r.width || !r.height) continue;
+              chars.push({
+                ch: text[i],
+                x: r.left - canvasRect.left,
+                y: r.top - canvasRect.top,
+                w: r.width,
+                h: r.height
+              });
+            }
+          }
+          if (!chars.length) return [];
+
+          chars.sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); });
+          var lines = [];
+          for (var c = 0; c < chars.length; c++) {
+            var ch = chars[c];
+            var line = null;
+            for (var l = lines.length - 1; l >= 0; l--) {
+              if (Math.abs(lines[l].top - ch.y) < Math.max(4, fontSize * 0.25)) {
+                line = lines[l];
+                break;
+              }
+            }
+            if (!line) {
+              line = { top: ch.y, chars: [] };
+              lines.push(line);
+            }
+            line.chars.push(ch);
+          }
+
+          var result = [];
+          var pad = 8;
+          for (var li = 0; li < lines.length; li++) {
+            var lineObj = lines[li];
+            lineObj.chars.sort(function (a, b) { return a.x - b.x; });
+            var arr = lineObj.chars;
+            var minX = Infinity, maxX = -Infinity, maxH = 0;
+            for (var k = 0; k < arr.length; k++) {
+              if (arr[k].x < minX) minX = arr[k].x;
+              if (arr[k].x + arr[k].w > maxX) maxX = arr[k].x + arr[k].w;
+              if (arr[k].h > maxH) maxH = arr[k].h;
+            }
+            minX = Math.floor(minX) - pad;
+            maxX = Math.ceil(maxX) + pad;
+            var lineTop = Math.floor(lineObj.top) - pad;
+            var cw = Math.max(1, maxX - minX);
+            var chH = Math.max(1, Math.ceil(maxH) + pad * 2);
+            var off = document.createElement('canvas');
+            off.width = cw;
+            off.height = chH;
+            var octx = off.getContext('2d', { willReadFrequently: true });
+            if (!octx) continue;
+            octx.font = font;
+            octx.textBaseline = 'alphabetic';
+            octx.fillStyle = '#000';
+            var metrics = octx.measureText('x');
+            var ascent = metrics.fontBoundingBoxAscent || fontSize * 0.8;
+            for (var ci = 0; ci < arr.length; ci++) {
+              var cc = arr[ci];
+              octx.fillText(cc.ch, cc.x - minX, (cc.y - lineTop) + ascent);
+            }
+            var data = octx.getImageData(0, 0, cw, chH).data;
+            var tops = new Float32Array(cw);
+            for (var t = 0; t < cw; t++) tops[t] = -1;
+            for (var xx = 0; xx < cw; xx++) {
+              for (var yy = 0; yy < chH; yy++) {
+                var alpha = data[(yy * cw + xx) * 4 + 3];
+                if (alpha > 110) {
+                  tops[xx] = lineTop + yy + 1 - alpha / 255;
+                  break;
+                }
+              }
+            }
+            var runStart = -1;
+            for (var x2 = 0; x2 <= cw; x2++) {
+              var valid = x2 < cw && tops[x2] >= 0;
+              var jump = valid && x2 > 0 && tops[x2 - 1] >= 0 && Math.abs(tops[x2] - tops[x2 - 1]) > 2.2;
+              if ((!valid || jump) && runStart >= 0) {
+                if (x2 - runStart >= 5) addTextRun(result, tops, runStart, x2, minX, fontSize);
+                runStart = -1;
+              }
+              if (valid && runStart < 0) runStart = x2;
+            }
+          }
+          return result;
+        }
+
+        function buildPillLedge(el) {
+          var canvasRect = canvas.getBoundingClientRect();
+          var r = el.getBoundingClientRect();
+          var x = r.left - canvasRect.left;
+          var y = r.top - canvasRect.top;
+          var width = Math.max(1, Math.round(r.width));
+          var height = Math.max(1, r.height);
+          var n = Math.max(2, width + 1);
+          var base = new Float32Array(n);
+          var radius = Math.min(height / 2, width / 2);
+          for (var i = 0; i < n; i++) {
+            var dx = 0;
+            if (i < radius) dx = radius - i;
+            else if (i > width - radius) dx = i - (width - radius);
+            var lift = dx > 0 ? radius - Math.sqrt(Math.max(0, radius * radius - dx * dx)) : 0;
+            base[i] = y + lift;
+          }
+          var s = height / 2;
+          return makeLedge('pill', x, 1, base, function (i) {
+            var edge = Math.min(i, n - 1 - i);
+            var maxCap = Math.min(15, height * 0.3);
+            return {
+              cap: maxCap * Math.sqrt(Math.min(1, edge / (0.95 * s))) * (0.72 + 0.34 * noise((x + i) / 46, 1)),
+              lap: 0
+            };
+          });
+        }
+
+        function fillRatio() {
+          var total = 0, cap = 0;
+          for (var i = 0; i < ledges.length; i++) {
+            var L = ledges[i];
+            for (var j = 0; j < L.cap.length; j++) {
+              total += L.height[j];
+              cap += L.cap[j];
+            }
+          }
+          return cap ? Math.min(1, total / cap) : 0;
+        }
+
+        function createLights(width) {
+          var swags = [];
+          var count = Math.max(2, Math.round(width / 330));
+          var span = width / count;
+          var topY = window.matchMedia('(max-width: 860px)').matches ? 66 : 74;
+          var bulbIndex = 0;
+          for (var s = 0; s < count; s++) {
+            var nodes = [];
+            for (var i = 0; i < 13; i++) {
+              var h = i / 12;
+              var x = (s + h) * span;
+              var y = topY + 0.4 * span * h * (1 - h);
+              nodes.push({ x: x, y: y, px: x, py: y });
+            }
+            var bulbs = [];
+            for (var b = 1; b < 12; b += 2) {
+              bulbs.push({
+                node: b,
+                color: bulbIndex % 4,
+                phase: (bulbIndex * 2.399) % TAU,
+                glow: still ? 0.9 : 0
+              });
+              bulbIndex++;
+            }
+            swags.push({ nodes: nodes, bulbs: bulbs, rest: span / 12 });
+          }
+          return { swags: swags, age: 0 };
+        }
+
+        function spawnFlake(y) {
+          return {
+            x: rand(-40, w + 40),
+            y: y === undefined ? -10 : y,
+            z: Math.pow(Math.random(), 2),
+            phase: rand(0, TAU),
+            vx: 0,
+            vy: 0
+          };
+        }
+
+        function layout() {
+          var rect = hero.getBoundingClientRect();
+          var newW = Math.max(1, Math.round(rect.width));
+          var newH = Math.max(1, Math.round(rect.height));
+          var widthChanged = newW !== w;
+          var oldFill = ledges.length ? fillRatio() : 0;
+          w = newW;
+          h = newH;
+          dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(7000000 / Math.max(1, w * h)));
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          flakes = [];
-          var count = Math.max(30, Math.min(130, Math.round(w / 12)));
-          for (var i = 0; i < count; i++) flakes.push(flake(true));
-          floor = new Float32Array(Math.ceil(w / STEP) + 1);
-          caps = {};
+
+          var newLedges = [];
+          newLedges.push(buildFloor(h));
+          var h1 = hero.querySelector('h1');
+          if (h1) {
+            var textLedges = buildTextLedges(h1);
+            for (var t = 0; t < textLedges.length; t++) newLedges.push(textLedges[t]);
+          }
+          var cta = hero.querySelector('.hero-actions .btn-primary');
+          if (cta) newLedges.push(buildPillLedge(cta));
+          ledges = newLedges;
+
+          var init = still ? 0.9 : oldFill;
+          for (var i = 0; i < ledges.length; i++) {
+            var L = ledges[i];
+            for (var j = 0; j < L.height.length; j++) L.height[j] = L.cap[j] * init;
+          }
           balls = [];
-          measureLines();
-        }
+          powder = [];
 
-        // Each line of text, relative to its element: a heading that wraps has snow on every line.
-        function measureLines() {
-          lines = [];
-          var range = document.createRange();
-          shelves.forEach(function (el) {
-            var box = el.closest('.reveal');
-            if (box && !box.classList.contains('in')) { lines.push([]); return; }
-            var base = el.getBoundingClientRect();
-            range.selectNodeContents(el);
-            lines.push(Array.prototype.slice.call(range.getClientRects())
-              .filter(function (r) { return r.width > 30 && r.height > 6; })
-              .map(function (r) { return { left: r.left - base.left, top: r.top - base.top, width: r.width }; }));
-          });
-          measuredAt = performance.now();
-        }
+          if (!lights || widthChanged) lights = createLights(w);
 
-        function capFor(key, width) {
-          var n = Math.max(2, Math.ceil(width / STEP) + 1);
-          var c = caps[key];
-          if (!c || Math.abs(c.width - width) > 2 || c.heights.length !== n) {
-            c = caps[key] = { width: width, heights: new Float32Array(n) };
+          var count = Math.round(clamp(w * h / 6400, 60, 320));
+          if (widthChanged || flakes.length !== count) {
+            flakes = [];
+            for (var f = 0; f < count; f++) flakes.push(spawnFlake(rand(0, h)));
           }
-          return c;
+
+          updateHangRope();
+          if (still) applyHangTransform();
         }
 
-        function addCap(key, width, x, amount) {
-          var c = capFor(key, width);
-          var at = Math.round(x / STEP);
-          for (var k = Math.max(0, at - 2); k <= Math.min(c.heights.length - 1, at + 2); k++) {
-            c.heights[k] = Math.min(MAX_CAP, c.heights[k] + amount * (1 - Math.abs(k - at) / 3));
+        /* ------------------------------------------------------------ snow */
+        function deposit(L, x, sigma, scale) {
+          var center = (x - L.x) / L.step;
+          var rad = Math.ceil(2.5 * sigma / L.step);
+          var start = Math.max(0, Math.floor(center) - rad);
+          var end = Math.min(L.cap.length - 1, Math.floor(center) + rad);
+          for (var i = start; i <= end; i++) {
+            var d = (i - center) * L.step / sigma;
+            var add = 0.65 * Math.exp(-d * d) * scale;
+            L.height[i] = Math.min(L.cap[i] * 1.15, L.height[i] + add);
           }
         }
 
-        function drawCap(x, y, c, seed) {
-          var hs = c.heights, n = hs.length, any = false;
-          for (var i = 0; i < n; i++) if (hs[i] > 0.15) { any = true; break; }
-          if (!any) return;
+        function landFlake(f, prevY) {
+          if (f.z < 0.12) return false;
+          for (var i = 0; i < ledges.length; i++) {
+            var L = ledges[i];
+            var idx = Math.round((f.x - L.x) / L.step);
+            if (idx < 0 || idx >= L.base.length) continue;
+            var top = L.base[idx] - L.height[idx];
+            if (prevY <= top && f.y >= top) {
+              deposit(L, f.x, 4 + 4 * f.z, 1.15);
+              return true;
+            }
+          }
+          return false;
+        }
+
+        function stepFlakes(dt, wind) {
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            if (pointer) {
+              var dx = f.x - pointer.x, dy = f.y - pointer.y;
+              var dist = Math.hypot(dx, dy);
+              if (dist < 110) {
+                var e = 1 - dist / 110;
+                f.vx += pointer.vx * e * dt * 1.6;
+                f.vy += pointer.vy * e * dt * 1.6;
+              }
+            }
+            f.vx *= Math.exp(-1.8 * dt);
+            f.vy *= Math.exp(-1.8 * dt);
+            var prevY = f.y;
+            var sway = Math.sin(age * (0.7 + 0.6 * f.z) + f.phase) * (7 + 10 * f.z);
+            f.x += (wind * (0.5 + f.z) + sway + f.vx) * dt;
+            f.y += (26 + 58 * f.z + f.vy) * dt;
+            if (f.x < -50) f.x += w + 100;
+            else if (f.x > w + 50) f.x -= w + 100;
+            if (landFlake(f, prevY) || f.y > h + 8) flakes[i] = spawnFlake(-10);
+          }
+        }
+
+        function grow(dt) {
+          var rate = age < 14 ? 0.13 : 0.028;
+          for (var l = 0; l < ledges.length; l++) {
+            var L = ledges[l];
+            var arr = L.height;
+            var n = arr.length;
+            var copy = arr.slice();
+            for (var i = 0; i < n; i++) {
+              var f = copy[i];
+              var left = copy[Math.max(0, i - 1)];
+              var right = copy[Math.min(n - 1, i + 1)];
+              var c = f + ((left + right) / 2 - f) * Math.min(1, 0.09 * dt * 60);
+              var gain = 0.5 + noise((L.x + i * L.step) / 38, 7);
+              var target = L.cap[i] * gain;
+              arr[i] = Math.max(0, c + (target - c) * Math.min(1, rate * gain * dt));
+            }
+          }
+        }
+
+        function lapAt(L, i) {
+          return L.lap[i] * Math.min(1, L.height[i] / (0.7 * L.cap[i] + 0.01));
+        }
+
+        function fillSlice(t, extra, color) {
           ctx.beginPath();
-          ctx.moveTo(x, y + 2);
-          for (var i = 0; i < n; i++) {
-            var px = x + i * STEP;
-            var py = y - hs[i] * (0.65 + 0.35 * Math.abs(Math.sin(i * 0.7 + seed)));
-            ctx.lineTo(px, py);
+          for (var j = 0; j < ledges.length; j++) {
+            var L = ledges[j];
+            var n = L.base.length;
+            var i, h0, o;
+            for (i = 0; i < n; i++) {
+              h0 = L.height[i];
+              o = h0 + lapAt(L, i);
+              var y = L.base[i] - h0 + o * t;
+              var x = L.x + i * L.step;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            for (i = n - 1; i >= 0; i--) {
+              var hh = lapAt(L, i);
+              ctx.lineTo(L.x + i * L.step, L.base[i] + hh + extra * Math.min(1, hh));
+            }
+            ctx.closePath();
           }
-          ctx.lineTo(x + c.width, y + 2);
-          ctx.closePath();
-          var fill = ctx.createLinearGradient(0, y - MAX_CAP, 0, y + 2);
-          fill.addColorStop(0, 'rgba(255,255,255,0.98)');
-          fill.addColorStop(1, 'rgba(226,240,255,0.8)');
-          ctx.fillStyle = fill;
-          ctx.shadowColor = 'rgba(205,232,255,0.6)';
-          ctx.shadowBlur = 9;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-
-        function drawFloor() {
-          if (!floor) return;
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-          for (var i = 0; i < floor.length; i++) ctx.lineTo(i * STEP, h - floor[i]);
-          ctx.lineTo(w, h);
-          ctx.closePath();
-          var fill = ctx.createLinearGradient(0, h - MAX_FLOOR, 0, h);
-          fill.addColorStop(0, 'rgba(255,255,255,0.95)');
-          fill.addColorStop(1, 'rgba(220,236,255,0.75)');
-          ctx.fillStyle = fill;
+          ctx.fillStyle = color;
           ctx.fill();
         }
 
-        function spawnBall(x, y, amount) {
-          if (balls.length > 45) return;
+        function drawSnow() {
+          fillSlice(0.5, 3.2, PAL.contact);
+          fillSlice(0, 0, PAL.snow);
+          var shades = [0.34, 0.46, 0.58, 0.7, 0.82, 0.92];
+          for (var i = 0; i < shades.length; i++) fillSlice(shades[i], 0, PAL.shade);
+        }
+
+        function drawFlakes() {
+          var fade = Math.min(1, age / 1.4);
+          for (var layer = 0; layer < 4; layer++) {
+            ctx.fillStyle = 'rgba(' + PAL.flare + ', ' + ((0.28 + (layer / 3) * 0.6) * fade).toFixed(3) + ')';
+            ctx.beginPath();
+            for (var i = 0; i < flakes.length; i++) {
+              var f = flakes[i];
+              var layerOf = Math.min(3, Math.floor(4 * f.z));
+              if (layerOf !== layer) continue;
+              var r = 0.7 + 1.9 * f.z;
+              ctx.moveTo(f.x + r, f.y);
+              ctx.arc(f.x, f.y, r, 0, TAU);
+            }
+            ctx.fill();
+          }
+        }
+
+        /* ----------------------------------------------------------- lights */
+        function stepLights(dt, wind) {
+          if (!lights) return;
+          var L = lights;
+          L.age += dt;
+          for (var s = 0; s < L.swags.length; s++) {
+            var sw = L.swags[s];
+            var nodes = sw.nodes;
+            for (var i = 1; i < nodes.length - 1; i++) {
+              var n = nodes[i];
+              var vx = (n.x - n.px) * 0.986;
+              var vy = (n.y - n.py) * 0.986;
+              n.px = n.x;
+              n.py = n.y;
+              n.x += vx + 0.9 * wind * dt * dt * (6 + 3 * Math.sin(1.7 * L.age + 0.01 * n.x));
+              n.y += vy + 620 * dt * dt;
+              if (pointer) {
+                var ddx = n.x - pointer.x, ddy = n.y - pointer.y;
+                var dist = Math.hypot(ddx, ddy) || 1;
+                if (dist < 34) {
+                  var e = 1 - dist / 34;
+                  n.x += pointer.vx * dt * e * 0.4;
+                  n.y += pointer.vy * dt * e * 0.4;
+                }
+              }
+            }
+            for (var k = 0; k < 6; k++) {
+              for (var j = 1; j < nodes.length; j++) {
+                var a = nodes[j - 1], b = nodes[j];
+                var dx = b.x - a.x, dy = b.y - a.y;
+                var len = Math.hypot(dx, dy) || 1;
+                var diff = (len - sw.rest) / len;
+                var first = j === 1, last = j === nodes.length - 1;
+                var weight = first || last ? 1 : 0.5;
+                if (!first) {
+                  a.x += dx * diff * weight;
+                  a.y += dy * diff * weight;
+                }
+                if (!last) {
+                  b.x -= dx * diff * weight;
+                  b.y -= dy * diff * weight;
+                }
+              }
+            }
+            for (var bi = 0; bi < sw.bulbs.length; bi++) {
+              var bulb = sw.bulbs[bi];
+              var bn = nodes[bulb.node];
+              var targetGlow = 0.78 + 0.22 * Math.sin(1.3 * L.age + bulb.phase);
+              if (pointer) {
+                var pd = Math.hypot(bn.x - pointer.x, bn.y - pointer.y);
+                if (pd < 130) targetGlow += Math.max(0, 1 - pd / 130) * 0.5;
+              }
+              bulb.glow += (targetGlow - bulb.glow) * Math.min(1, 9 * dt);
+            }
+          }
+        }
+
+        function drawLights() {
+          if (!lights) return;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = PAL.wire;
+          for (var s = 0; s < lights.swags.length; s++) {
+            var sw = lights.swags[s];
+            var nodes = sw.nodes;
+            ctx.beginPath();
+            ctx.moveTo(nodes[0].x, nodes[0].y);
+            for (var i = 1; i < nodes.length - 1; i++) {
+              var midX = (nodes[i].x + nodes[i + 1].x) / 2;
+              var midY = (nodes[i].y + nodes[i + 1].y) / 2;
+              ctx.quadraticCurveTo(nodes[i].x, nodes[i].y, midX, midY);
+            }
+            var lastNode = nodes[nodes.length - 1];
+            ctx.lineTo(lastNode.x, lastNode.y);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.fillStyle = PAL.socket;
+            ctx.arc(nodes[0].x + 1.6, nodes[0].y, 1.6, 0, TAU);
+            ctx.fill();
+
+            for (var b = 0; b < sw.bulbs.length; b++) {
+              var bulb = sw.bulbs[b];
+              var node = nodes[bulb.node];
+              var prev = nodes[bulb.node - 1];
+              var next = nodes[bulb.node + 1];
+              var cx = (prev.x + 2 * node.x + next.x) / 4;
+              var cy = (prev.y + 2 * node.y + next.y) / 4;
+              var angle = 0.6 * Math.atan2(next.y - prev.y, next.x - prev.x) + (node.px - node.x) * 0.12;
+              var glow = bulb.glow;
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(angle);
+              var gsize = 74 * (0.8 + 0.25 * glow);
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.globalAlpha = Math.min(1, glow * 0.85);
+              ctx.drawImage(glowSprites[bulb.color], -gsize / 2, 6 - gsize / 2, gsize, gsize);
+              ctx.globalCompositeOperation = 'source-over';
+              ctx.globalAlpha = 1;
+              ctx.fillStyle = PAL.socket;
+              ctx.fillRect(-1.5, -0.5, 3, 3.5);
+              ctx.beginPath();
+              ctx.ellipse(0, 6.4, 2.5, 3.9, 0, 0, TAU);
+              var rgb = PAL.lightRgb[bulb.color];
+              ctx.fillStyle = 'rgba(' + rgb + ', ' + (0.35 + Math.min(0.65, 0.65 * glow)).toFixed(3) + ')';
+              ctx.fill();
+              ctx.beginPath();
+              ctx.ellipse(0, 6.2, 1.1, 2, 0, 0, TAU);
+              ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.min(0.85, 0.8 * glow).toFixed(3) + ')';
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+
+        /* ------------------------------------------------- pointer / powder */
+        function puff(x, y, vx, vy, count) {
+          for (var i = 0; i < count; i++) {
+            if (powder.length >= 260) powder.shift();
+            powder.push({
+              x: x + rand(-8, 8),
+              y: y + rand(-6, 4),
+              vx: clamp(vx, -900, 900) * rand(0.1, 0.45) + rand(-40, 40),
+              vy: clamp(vy, -600, 300) * rand(0.1, 0.35) - rand(20, 110),
+              r: rand(0.6, 2.4),
+              life: rand(0.7, 1.5)
+            });
+          }
+        }
+
+        function spawnBall(x, y, vx, vy, amount) {
+          if (balls.length >= 8) return;
+          var r = clamp(Math.sqrt(amount / Math.PI), 2.5, 7);
           balls.push({
             x: x, y: y,
-            vx: (Math.random() - 0.5) * 70,
-            vy: -25 - Math.random() * 45,
-            r: Math.min(3.4, 1.2 + amount),
-            life: 1.6 + Math.random() * 0.9
+            vx: clamp(vx * 0.4 + rand(-60, 60), -500, 500),
+            vy: rand(-180, -40),
+            r: r,
+            life: rand(2.5, 4.5)
           });
         }
 
-        // The pointer takes snow from where it passes, and that snow falls as little balls.
-        function disturb(x, y) {
-          var moved = Math.abs(x - pointer.px);
-          pointer.px = x;
-          if (moved < 2) return;
-
-          shelves.forEach(function (el, i) {
-            var base = el.getBoundingClientRect();
-            if (base.bottom < 0 || base.top > h) return;
-            (lines[i] || []).forEach(function (line, j) {
-              var top = base.top + line.top, left = base.left + line.left;
-              if (y < top - 24 || y > top + 18 || x < left - 12 || x > left + line.width + 12) return;
-              var c = capFor(i + ':' + j, line.width);
-              var from = Math.max(0, Math.round((x - left - 26) / STEP));
-              var to = Math.min(c.heights.length - 1, Math.round((x - left + 26) / STEP));
-              var took = 0;
-              for (var k = from; k <= to; k++) {
-                var take = Math.min(c.heights[k], 0.45);
-                c.heights[k] -= take;
-                took += take;
+        function sweep(prev, cur) {
+          var speed = Math.hypot(cur.vx, cur.vy);
+          if (speed < 12) return;
+          var arm = 12;
+          var minX = Math.min(prev.x, cur.x) - arm;
+          var maxX = Math.max(prev.x, cur.x) + arm;
+          var minY = Math.min(prev.y, cur.y) - 22;
+          var maxY = Math.max(prev.y, cur.y) + 18;
+          var carved = 0;
+          for (var l = 0; l < ledges.length; l++) {
+            var L = ledges[l];
+            var n = L.base.length;
+            var first = Math.max(0, Math.floor((minX - L.x) / L.step));
+            var last = Math.min(n - 1, Math.ceil((maxX - L.x) / L.step));
+            if (first > last) continue;
+            for (var i = first; i <= last; i++) {
+              var x = L.x + i * L.step;
+              var top = L.base[i] - L.height[i];
+              var bottom = L.base[i] + lapAt(L, i) + 8;
+              if (bottom < minY || top > maxY) continue;
+              var dx = cur.x - prev.x, dy = cur.y - prev.y;
+              var len2 = dx * dx + dy * dy || 1;
+              var midY = (top + bottom) / 2;
+              var t = clamp(((x - prev.x) * dx + (midY - prev.y) * dy) / len2, 0, 1);
+              var qx = prev.x + dx * t;
+              var qy = prev.y + dy * t;
+              var dist = Math.abs(x - qx);
+              if (dist > arm) continue;
+              if (qy < top - 14 || qy > bottom + 12) continue;
+              var amount = L.height[i] * (0.25 + 0.5 * (1 - dist / arm));
+              if (amount > 0.05) {
+                L.height[i] = Math.max(0, L.height[i] - amount);
+                carved += amount * L.step;
               }
-              if (took > 0.4) spawnBall(x, top, took);
-            });
-          });
-
-          if (floor && y > h - 34) {
-            var at = Math.round(x / STEP), took = 0;
-            for (var k = Math.max(0, at - 5); k <= Math.min(floor.length - 1, at + 5); k++) {
-              var take = Math.min(floor[k], 0.5);
-              floor[k] -= take;
-              took += take;
             }
-            if (took > 0.3) spawnBall(x, h - 4, took);
+          }
+          if (carved > 0.8) {
+            puff(cur.x, cur.y, cur.vx, cur.vy, Math.min(9, 1 + Math.floor(carved / 14)));
+            if (Math.abs(cur.vx) > 80 && Math.random() < 0.5) {
+              spawnBall(cur.x, cur.y, cur.vx, cur.vy, carved * 0.4);
+            }
           }
         }
 
-        function draw(dt, ts) {
-          ctx.clearRect(0, 0, w, h);
-          if (ts - measuredAt > 220) measureLines();
-
-          drawFloor();
-
-          shelves.forEach(function (el, i) {
-            var base = el.getBoundingClientRect();
-            if (base.bottom < -30 || base.top > h + 30) return;
-            (lines[i] || []).forEach(function (line, j) {
-              var key = i + ':' + j;
-              var c = capFor(key, line.width);
-              var grow = Math.floor(Math.random() * c.heights.length);
-              c.heights[grow] = Math.min(MAX_CAP, c.heights[grow] + dt * 1.5);
-              drawCap(base.left + line.left, base.top + line.top, c, i * 3 + j);
-            });
-          });
-
-          for (var b = balls.length - 1; b >= 0; b--) {
-            var ball = balls[b];
-            ball.vy += 520 * dt;
-            ball.x += ball.vx * dt;
-            ball.y += ball.vy * dt;
-            ball.life -= dt;
-            var at = Math.round(ball.x / STEP);
-            var ground = h - (floor && at >= 0 && at < floor.length ? floor[at] : 0);
-            if (ball.y > ground - ball.r) {
-              if (floor && at >= 0 && at < floor.length) floor[at] = Math.min(MAX_FLOOR, floor[at] + ball.r * 0.9);
-              balls.splice(b, 1);
-              continue;
-            }
-            if (ball.life <= 0) { balls.splice(b, 1); continue; }
-            ctx.beginPath();
-            ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,0.9)';
-            ctx.fill();
+        function movePointer(dt) {
+          if (!target) {
+            pointer = null;
+            return;
           }
+          var prev = pointer || { x: target.x, y: target.y, vx: 0, vy: 0 };
+          var p = {
+            x: target.x,
+            y: target.y,
+            vx: clamp((target.x - prev.x) / dt, -2200, 2200),
+            vy: clamp((target.y - prev.y) / dt, -2200, 2200)
+          };
+          if (p.x !== prev.x || p.y !== prev.y) sweep(prev, p);
+          pointer = p;
+        }
 
-          flakes.forEach(function (f, n) {
-            f.y += f.v * dt;
-            f.phase += f.sway * dt;
-            f.x += Math.sin(f.phase) * f.drift * dt;
-
-            shelves.forEach(function (el, i) {
-              var base = el.getBoundingClientRect();
-              (lines[i] || []).forEach(function (line, j) {
-                var top = base.top + line.top, left = base.left + line.left;
-                if (f.y > top - 2 && f.y < top + 2 && f.x > left && f.x < left + line.width) {
-                  addCap(i + ':' + j, line.width, f.x - left, 0.14);
+        function stepBalls(dt) {
+          for (var i = balls.length - 1; i >= 0; i--) {
+            var b = balls[i];
+            b.vy += 1500 * dt;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.life -= dt;
+            var hit = false;
+            if (b.vy > 0) {
+              for (var l = 0; l < ledges.length; l++) {
+                var L = ledges[l];
+                var idx = Math.round((b.x - L.x) / L.step);
+                if (idx < 0 || idx >= L.base.length) continue;
+                var top = L.base[idx] - L.height[idx];
+                if (b.y + b.r >= top && b.y + b.r - b.vy * dt <= top + 6) {
+                  deposit(L, b.x, 3 + b.r, b.r * 0.35);
+                  puff(b.x, top, 0, 0, 4);
+                  hit = true;
+                  break;
                 }
-              });
-            });
-
-            if (f.y > h + 10 || f.x < -14 || f.x > w + 14) {
-              if (f.y > h && floor) {
-                var at = Math.round(f.x / STEP);
-                if (at >= 0 && at < floor.length) floor[at] = Math.min(MAX_FLOOR, floor[at] + 0.18);
               }
-              flakes[n] = flake(false);
-              return;
             }
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r / 4).toFixed(3) + ')';
-            ctx.fill();
-          });
+            if (hit || b.life <= 0 || b.y > h + 30 || b.x < -30 || b.x > w + 30) balls.splice(i, 1);
+          }
         }
 
-        function tick(ts) {
+        function stepPowder(dt) {
+          var damp = Math.exp(-1.5 * dt);
+          for (var i = powder.length - 1; i >= 0; i--) {
+            var p = powder[i];
+            p.life -= dt;
+            p.vx *= damp;
+            p.vy = p.vy * damp + 460 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.life <= 0 || p.y >= h) powder.splice(i, 1);
+          }
+        }
+
+        function drawBalls() {
+          for (var i = 0; i < balls.length; i++) {
+            var b = balls[i];
+            var g = ctx.createRadialGradient(
+              b.x - b.r * 0.35, b.y - b.r * 0.45, b.r * 0.2,
+              b.x, b.y, b.r * 1.1
+            );
+            g.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+            g.addColorStop(0.65, 'rgba(241, 245, 252, 0.95)');
+            g.addColorStop(1, 'rgba(112, 140, 192, 0.55)');
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, TAU);
+            ctx.fillStyle = g;
+            ctx.fill();
+          }
+        }
+
+        function drawPowder() {
+          ctx.fillStyle = PAL.powder;
+          for (var i = 0; i < powder.length; i++) {
+            var p = powder[i];
+            ctx.globalAlpha = Math.min(1, 2.4 * p.life);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, TAU);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        /* ---------------------------------------------------------- frame loop */
+        function step(dt) {
+          age += dt;
+          var wind = 9 * Math.sin(0.21 * age) + 13 * (noise(0.16 * age, 9) - 0.4);
+          movePointer(dt);
+          stepFlakes(dt, wind);
+          grow(dt);
+          stepBalls(dt);
+          stepPowder(dt);
+          stepLights(dt, wind);
+        }
+
+        function draw() {
+          if (!w || !h) return;
+          ctx.clearRect(0, 0, w, h);
+          drawLights();
+          drawFlakes();
+          drawSnow();
+          drawBalls();
+          drawPowder();
+        }
+
+        function frame(ts) {
           if (!running) return;
-          var dt = Math.min(0.05, (ts - last) / 1000);
-          last = ts;
-          draw(dt, ts);
-          requestAnimationFrame(tick);
+          raf = requestAnimationFrame(frame);
+          if (!lastTs) lastTs = ts;
+          acc += Math.min(1 / 30, (ts - lastTs) / 1000 || 0);
+          lastTs = ts;
+          var stepSize = 1 / 60;
+          var guard = 0;
+          while (acc >= stepSize && guard < 3) {
+            step(stepSize);
+            acc -= stepSize;
+            guard++;
+          }
+          if (guard === 3) acc = 0;
+          draw();
         }
 
         function start() {
-          if (running) return;
+          if (running || !on || !inView || document.hidden) return;
+          if (still) {
+            draw();
+            return;
+          }
           running = true;
-          last = performance.now();
-          requestAnimationFrame(tick);
+          lastTs = 0;
+          acc = 0;
+          raf = requestAnimationFrame(frame);
         }
 
         function stop() {
           running = false;
-          ctx.clearRect(0, 0, w, h);
-          balls = [];
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
         }
 
-        function apply(value) {
-          on = value;
+        function syncToggle() {
+          toggle.setAttribute('aria-checked', String(on));
+          var label = on ? 'Apagar las luces y la nieve' : 'Encender las luces y la nieve';
+          toggle.setAttribute('aria-label', label);
+          toggle.setAttribute('title', label);
           document.documentElement.classList.toggle('no-snow', !on);
-          toggle.setAttribute('aria-pressed', String(on));
-          toggle.setAttribute('aria-label', on ? 'Quitar la nieve' : 'Poner la nieve');
-          localStorage.setItem('mejv:snow', on ? 'on' : 'off');
-          if (on) start(); else stop();
+          if (cord) cord.parentNode.style.opacity = '1';
         }
 
-        toggle.addEventListener('click', function () { apply(!on); });
-        window.addEventListener('pointermove', function (e) { pointer.x = e.clientX; pointer.y = e.clientY; disturb(e.clientX, e.clientY); }, { passive: true });
+        function setSnow(value) {
+          on = !!value;
+          savePref(on ? 'on' : 'off');
+          syncToggle();
+          clearTimeout(stopTimer);
+          if (on) {
+            if (!w || !h) layout();
+            if (inView) start();
+            if (still) draw();
+          } else if (!still) {
+            stopTimer = setTimeout(function () {
+              stop();
+              if (w && h) ctx.clearRect(0, 0, w, h);
+            }, 560);
+          }
+        }
+
+        /* ------------------------------------------------ hanging tree switch */
+        var hangState = {
+          x: 0, y: 0, vx: 0, vy: 0,
+          rope: compactMQ.matches ? 24 : 62,
+          raf: 0, last: 0,
+          dragging: false, moved: false, triggered: false, pointerId: null,
+          grabX: 0, grabY: 0, startX: 0, startY: 0
+        };
+        var suppressClick = false;
+
+        function applyHangTransform() {
+          var hs = hangState;
+          var angle = -Math.atan2(hs.x, Math.max(hs.y, 12));
+          toggle.style.transform = 'translate(' + hs.x.toFixed(2) + 'px, ' + hs.y.toFixed(2) + 'px) rotate(' + angle.toFixed(4) + 'rad)';
+          if (cord) {
+            var dist = Math.hypot(hs.x, hs.y);
+            var slack = Math.max(0, hs.rope - dist);
+            var cx = hs.x / 2 - 0.012 * hs.vx + 0.35 * slack;
+            var cy = hs.y / 2 + 0.6 * slack;
+            cord.setAttribute('d', 'M0 0Q' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' ' + hs.x.toFixed(2) + ' ' + hs.y.toFixed(2));
+          }
+        }
+
+        function hangTick(ts) {
+          var hs = hangState;
+          if (!hs.raf) return;
+          hs.raf = 0;
+          var dt = Math.min(1 / 30, (ts - hs.last) / 1000 || 1 / 60);
+          hs.last = ts;
+          if (!hs.dragging) {
+            var sub = dt / 4;
+            for (var s = 0; s < 4; s++) {
+              var dist = Math.hypot(hs.x, hs.y) || 1;
+              var ux = hs.x / dist, uy = hs.y / dist;
+              var over = dist - hs.rope;
+              var radial = hs.vx * ux + hs.vy * uy;
+              var pull = over > 0 ? 3200 * over + 20 * radial : 0;
+              hs.vx += (-ux * pull - 1.5 * hs.vx) * sub;
+              hs.vy += (1900 - uy * pull - 1.5 * hs.vy) * sub;
+              hs.x += hs.vx * sub;
+              hs.y += hs.vy * sub;
+            }
+          }
+          applyHangTransform();
+          var rest = !hs.dragging &&
+            Math.abs(hs.x) < 0.15 &&
+            Math.abs(hs.y - hs.rope) < 2 &&
+            Math.hypot(hs.vx, hs.vy) < 2;
+          if (!rest) hs.raf = requestAnimationFrame(hangTick);
+        }
+
+        function kickHang() {
+          if (still) {
+            hangState.x = 0;
+            hangState.y = hangState.rope;
+            hangState.vx = 0;
+            hangState.vy = 0;
+            applyHangTransform();
+            return;
+          }
+          if (!hangState.raf) {
+            hangState.last = performance.now();
+            hangState.raf = requestAnimationFrame(hangTick);
+          }
+        }
+
+        function updateHangRope() {
+          var rope = compactMQ.matches ? 24 : 62;
+          if (rope === hangState.rope) return;
+          hangState.rope = rope;
+          if (still) {
+            hangState.x = 0;
+            hangState.y = rope;
+            hangState.vx = 0;
+            hangState.vy = 0;
+            applyHangTransform();
+          } else {
+            kickHang();
+          }
+        }
+
+        toggle.addEventListener('click', function (e) {
+          if (suppressClick) {
+            e.preventDefault();
+            suppressClick = false;
+            return;
+          }
+          setSnow(!on);
+        });
+
+        if (!still) {
+          toggle.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            var hr = hang.getBoundingClientRect();
+            hangState.dragging = true;
+            hangState.moved = false;
+            hangState.triggered = false;
+            hangState.pointerId = e.pointerId;
+            hangState.startX = e.clientX;
+            hangState.startY = e.clientY;
+            hangState.grabX = e.clientX - (hr.left + hangState.x);
+            hangState.grabY = e.clientY - (hr.top + hangState.y);
+            hangState.vx = 0;
+            hangState.vy = 0;
+            toggle.classList.add('is-pulling');
+            try { toggle.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+
+          toggle.addEventListener('pointermove', function (e) {
+            if (!hangState.dragging || e.pointerId !== hangState.pointerId) return;
+            var hr = hang.getBoundingClientRect();
+            var tx = e.clientX - hr.left - hangState.grabX;
+            var ty = e.clientY - hr.top - hangState.grabY;
+            var dist = Math.hypot(tx, ty) || 1;
+            if (Math.hypot(e.clientX - hangState.startX, e.clientY - hangState.startY) > 4) {
+              hangState.moved = true;
+            }
+            var rope = hangState.rope;
+            var mapped = dist;
+            if (dist > rope) {
+              var over = dist - rope;
+              mapped = rope + 44 * (1 - Math.exp(-over / 44));
+            }
+            hangState.x = (tx / dist) * mapped;
+            hangState.y = Math.max(4, (ty / dist) * mapped);
+            if (dist - rope > 20 && !hangState.triggered) {
+              hangState.triggered = true;
+              setSnow(!on);
+            }
+            applyHangTransform();
+          });
+
+          function releaseHang(e) {
+            if (!hangState.dragging) return;
+            if (e && e.pointerId !== hangState.pointerId) return;
+            hangState.dragging = false;
+            toggle.classList.remove('is-pulling');
+            if (e) {
+              try {
+                if (toggle.hasPointerCapture(e.pointerId)) toggle.releasePointerCapture(e.pointerId);
+              } catch (err) {}
+              suppressClick = hangState.moved || hangState.triggered;
+              if (suppressClick) {
+                window.setTimeout(function () { suppressClick = false; }, 80);
+              }
+            }
+            kickHang();
+          }
+
+          toggle.addEventListener('pointerup', releaseHang);
+          toggle.addEventListener('pointercancel', releaseHang);
+        }
+
+        /* ------------------------------------------------------------- events */
+        function setPointerFromClient(clientX, clientY) {
+          var r = canvas.getBoundingClientRect();
+          target = { x: clientX - r.left, y: clientY - r.top };
+        }
+        function clearPointer() {
+          target = null;
+          pointer = null;
+        }
+
+        if (!still) {
+          window.addEventListener('pointermove', function (e) {
+            setPointerFromClient(e.clientX, e.clientY);
+          }, { passive: true });
+          window.addEventListener('pointerdown', function (e) {
+            setPointerFromClient(e.clientX, e.clientY);
+          }, { passive: true });
+          window.addEventListener('pointerup', function (e) {
+            if (e.pointerType === 'touch') clearPointer();
+          }, { passive: true });
+          window.addEventListener('pointercancel', clearPointer, { passive: true });
+          window.addEventListener('scroll', clearPointer, { passive: true });
+          document.documentElement.addEventListener('pointerleave', clearPointer, { passive: true });
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stop();
+          else if (on && inView) start();
+        });
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) {
+              if (on) start();
+              if (still && on) draw();
+            } else {
+              stop();
+            }
+          }, { threshold: 0 });
+          io.observe(hero);
+        }
+
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(function () {
+            layout();
+            if (still && on) draw();
+          });
+          ro.observe(hero);
+        }
         window.addEventListener('resize', function () {
           clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(resize, 180);
-        });
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) running = false;
-          else if (on) start();
+          resizeTimer = setTimeout(function () {
+            layout();
+            if (still && on) draw();
+          }, 180);
         });
 
-        shelves = Array.prototype.slice.call(document.querySelectorAll(SHELF));
-        resize();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureLines);
-        apply(on);
+        if (reduceMQ.addEventListener) {
+          reduceMQ.addEventListener('change', function (e) {
+            still = e.matches;
+            if (still) {
+              stop();
+              layout();
+              if (on) draw();
+            } else if (on && inView) {
+              start();
+            }
+            kickHang();
+          });
+        }
+
+        /* --------------------------------------------------------------- init */
+        syncToggle();
+        layout();
+        if (still) {
+          hangState.x = 0;
+          hangState.y = hangState.rope;
+          applyHangTransform();
+          if (on) draw();
+        } else {
+          hangState.x = 0;
+          hangState.y = 0;
+          applyHangTransform();
+          kickHang();
+          if (on) start();
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            layout();
+            if (still && on) draw();
+          });
+        }
       })();
     })();
   </script>
